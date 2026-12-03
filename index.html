@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AGL-Score: algebraic graph learning for protein–ligand binding energy prediction. Download the Linux software, trained model, and supporting data from UGA Open Scholar.">
+  <meta name="color-scheme" content="light">
+  <title>AGL-Score | Binding Energy Prediction</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap header-inner">
+  <a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a>
+  <nav aria-label="Main navigation">
+    <a href="#overview">Overview</a>
+    <a href="#documentation">Usage</a>
+    <a href="#downloads">Download</a>
+    <a href="#publications">Publications</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="main">
+  <div class="intro">
+    <h1>AGL-Score</h1>
+    <p class="subtitle">Algebraic Graph Learning Score</p>
+    <p class="lead">A graph-based approach to protein–ligand binding energy prediction using local Linux command-line software.</p>
+    <div class="intro-links">
+      <a href="https://openscholar.uga.edu/record/28518?v=zip">Download software and model</a>
+      <a href="#documentation">Usage</a>
+      <a href="#publications">Publications</a>
+    </div>
+  </div>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <h2 id="overview-title">Overview</h2>
+    <p>AGL-Score represents protein–ligand complexes using element-specific interaction graphs. Spectral statistics summarize these graphs for machine learning. The published method applies algebraic graph learning to binding scoring, ranking, docking, and screening.</p>
+    <p>The downloadable software combines 720 descriptors from two graph kernel configurations with a trained gradient-boosting model to predict binding energy.</p>
+    <div class="feature-grid">
+      <div>
+        <h3>Protein input</h3>
+        <p>PDB structure with 3D coordinates</p>
+      </div>
+      <div>
+        <h3>Ligand input</h3>
+        <p>Single-molecule SDF structure (V2000)</p>
+      </div>
+      <div>
+        <h3>Output</h3>
+        <p>Predicted binding energy (kcal/mol)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="documentation" aria-labelledby="documentation-title">
+    <h2 id="documentation-title">Usage</h2>
+    <p>Run AGL-Score locally on a <strong>64-bit Linux</strong> machine. Windows users may use WSL2. Python 3, NumPy, SciPy, and pandas are required; the download includes the graph calculation executable, kernel configurations, and trained model.</p>
+
+    <h3>1. Install and check</h3>
+    <div class="code-block">
+      <pre><code id="code-setup">unzip AGL-Score_software.zip
+cd AGL-Score_software
+python3 -m pip install -r requirements.txt
+python3 predict.py --check</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-setup" aria-label="Copy setup commands">Copy</button>
+    </div>
+
+    <h3>2. Predict binding energy</h3>
+    <div class="code-block">
+      <pre><code id="code-run">python3 predict.py \
+  --protein examples/protein.pdb \
+  --ligand examples/ligand.sdf \
+  --out results --id demo</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-run" aria-label="Copy prediction command">Copy</button>
+    </div>
+
+    <p>The prediction is saved to <code>results/result.txt</code> and <code>results/pred.result</code>. The output folder also contains the 720 model input features, graph matrices, and eigenvalues for further analysis. Use a new output directory for each calculation.</p>
+
+    <div class="note">Provide properly prepared protein and ligand structures from the same complex in the same 3D coordinate system. The included synthetic example is for checking the software installation.</div>
+
+    <p>See the included <code>README.md</code> for input preparation, output columns, and numerical conventions.</p>
+  </section>
+
+  <section id="downloads" aria-labelledby="downloads-title">
+    <h2 id="downloads-title">Download</h2>
+    <ul class="download-list">
+      <li>
+        <a href="https://openscholar.uga.edu/record/28518?v=zip">AGL-Score software, model, and data</a>
+        <span>UGA Open Scholar · ZIP archive</span>
+      </li>
+    </ul>
+    <p class="small">The archived package is hosted by UGA Open Scholar and includes the command-line tool, graph executable, trained model, kernel configurations, supporting data, and a sample input pair.</p>
+  </section>
+
+  <section id="publications" aria-labelledby="publications-title">
+    <h2 id="publications-title">Publications</h2>
+    <ol class="refs">
+      <li>
+        <a class="title" href="https://doi.org/10.1021/acs.jcim.9b00334">AGL-Score: Algebraic Graph Learning Score for Protein-Ligand Binding Scoring, Ranking, Docking, and Screening</a>
+        <p>Duc D. Nguyen and Guo-Wei Wei.<br>
+        <em>Journal of Chemical Information and Modeling</em>, 59, 3291–3304 (2019).<br>
+        DOI: 10.1021/acs.jcim.9b00334</p>
+      </li>
+      <li>
+        <a class="title" href="https://arxiv.org/abs/1812.08328">Algebraic graph learning of protein-ligand binding affinity</a>
+        <p>Duc D. Nguyen and Guo-Wei Wei.<br>
+        Preprint (2018).<br>
+        arXiv: 1812.08328</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="wrap">AGL-Score · Wei Lab</div></footer>
+
+<script>
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const el = document.getElementById(button.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        button.textContent = 'Copied';
+      } catch (_) {
+        button.textContent = 'Select to copy';
+      }
+      setTimeout(() => button.textContent = 'Copy', 1800);
+    });
+  });
+</script>
+</body>
+</html>
