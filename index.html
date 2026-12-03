@@ -3,80 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FRI: structure-based protein flexibility analysis. Method, Linux executable, usage, and research papers.">
+  <meta name="description" content="GGL-Tox: geometric graph learning for toxicity prediction. Download the software, trained model, and supporting data from UGA Open Scholar.">
   <meta name="color-scheme" content="light">
-  <title>FRI | Flexibility–Rigidity Index</title>
+  <title>GGL-Tox | Geometric Graph Learning</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Download</a><a href="#publications">Publications</a></nav></div></header>
+<header><div class="wrap header-inner">
+  <a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a>
+  <nav aria-label="Main navigation">
+    <a href="#overview">Overview</a>
+    <a href="#documentation">Usage</a>
+    <a href="#downloads">Download</a>
+    <a href="#publication">Publication</a>
+  </nav>
+</div></header>
+
 <main class="wrap" id="main">
   <div class="intro">
-    <h1>FRI</h1>
-    <p class="subtitle">Flexibility–Rigidity Index</p>
-    <p class="lead">A distance-based approach to protein flexibility analysis using three-dimensional molecular structures.</p>
-    <div class="intro-links"><a href="downloads/FRI_BF_linux_x86_64.tar.gz" download>Linux executable</a><a href="#documentation">Usage</a><a href="#publications">Research papers</a></div>
+    <h1>GGL-Tox</h1>
+    <p class="subtitle">Geometric Graph Learning for Toxicity Prediction</p>
+    <p class="lead">A molecular classification approach based on geometric graph descriptors for local toxicity prediction.</p>
+    <div class="intro-links">
+      <a href="https://openscholar.uga.edu/record/28514?v=zip">Download software and model</a>
+      <a href="#documentation">Usage</a>
+      <a href="#publication">Publication</a>
+    </div>
   </div>
 
   <section id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
-    <p>FRI sums distance-dependent correlations around each selected atom to obtain a rigidity index, then uses its inverse as a flexibility index. The bundled workflow selects Cα atoms and linearly fits their flexibility indices to the B-factor values read from the same input PDB.</p>
-    <p>The fitted B-factor profile uses the supplied reference values. Its reported correlation is a within-structure fit statistic, rather than a held-out prediction score.</p>
+    <p>GGL-Tox combines multiscale weighted colored graph features with gradient-boosting decision trees. Element-specific interactions encode molecular geometry, and statistical descriptors summarize the interaction weights for classification.</p>
+    <p>The local software computes 1,470 descriptors and applies the supplied trained binary classifier.</p>
+    <div class="feature-grid">
+      <div>
+        <h3>Molecule input</h3>
+        <p>One prepared MOL2 or PDB structure</p>
+      </div>
+      <div>
+        <h3>Requirements</h3>
+        <p>Python 3 and NumPy</p>
+      </div>
+      <div>
+        <h3>Output</h3>
+        <p>Predicted model class: 0 or 1</p>
+      </div>
+    </div>
   </section>
 
   <section id="documentation" aria-labelledby="documentation-title">
     <h2 id="documentation-title">Usage</h2>
-    <p>Download the Linux x86-64 package and run the included example from a terminal:</p>
-    <pre><code>tar -xzf FRI_BF_linux_x86_64.tar.gz
-cd FRI_linux
-cp examples/* .
-./FRI_BF -f input.txt</code></pre>
-    <p class="small">The example contains eight synthetic Cα atoms. It checks the input/output workflow, rather than biological accuracy. If executable permission is missing, run <code>chmod +x FRI_BF</code>.</p>
+    <p>The download includes the trained model, molecular feature calculation code, and a sample molecule in both input formats. Python 3.12 with the included requirements file reproduces the tested software environment.</p>
 
-    <h3>Your own structure</h3>
-    <p>Place <code>protein.pdb</code> in the working directory and replace the contents of <code>data.lst</code> with <code>protein</code>, without the <code>.pdb</code> extension. Use a PDB with Cα atoms and reference B-factor values for the fit, then run <code>./FRI_BF -f input.txt</code>.</p>
-    <p>The supplied <code>input.txt</code> is:</p>
-    <pre><code>path .
-data data.lst
-type PDB
-structure CA
-kernel
-    type l
-    alpha 3.0
-    kappa 3.0
-    cutoff 30
-end</code></pre>
-    <p class="small">These are the bundled example settings, rather than universal defaults. <code>path</code> locates the input PDB files relative to the working directory; <code>data</code> identifies the filename list.</p>
+    <h3>1. Install and check</h3>
+    <div class="code-block">
+      <pre><code id="code-setup">unzip GGL-Tox_software.zip
+cd GGL-Tox_software
+python3 -m pip install -r requirements.txt
+python3 predict.py --check</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-setup" aria-label="Copy setup commands">Copy</button>
+    </div>
 
-    <h3>Output files</h3>
-    <ul>
-      <li><code>example_CA.pdb</code>: the selected Cα structure.</li>
-      <li><code>example_CA.pdbf</code>: an annotated PDB-style text file with flexibility indices, fitted B-factors, fit coefficients, and a correlation summary.</li>
-      <li><code>flexibility.csv</code>: one flexibility index per line.</li>
-      <li><code>condensed_result.csv</code>: the correlation on the first line, followed by a <code>reference,predicted</code> header and paired B-factor values.</li>
-    </ul>
-    <p class="small">For another input name, the two PDB-style filenames change accordingly. The CSV names are fixed in the observed workflow; save results separately before another run. The additional fields in <code>.pdbf</code> extend the standard PDB format.</p>
+    <h3>2. Classify a molecule</h3>
+    <div class="code-block">
+      <pre><code id="code-run">python3 predict.py --input examples/molecule.mol2 --out results</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-run" aria-label="Copy prediction command">Copy</button>
+    </div>
+
+    <p>For a PDB input, replace the input path with your <code>.pdb</code> file. The predicted class is saved to <code>results/pred_result.txt</code> and <code>results/result.txt</code>. The output folder also includes the model probability, geometric graph features, and run information. Use a new output directory for each calculation.</p>
+
+    <div class="note">Provide a single prepared molecule with three-dimensional coordinates and the intended explicit hydrogens. The included example is for checking the software installation.</div>
+
+    <p>See the included <code>README.md</code> for input preparation, the original class-label convention, and the scope of the supplied model.</p>
   </section>
 
   <section id="downloads" aria-labelledby="downloads-title">
     <h2 id="downloads-title">Download</h2>
     <ul class="download-list">
-      <li><a href="downloads/FRI_BF_linux_x86_64.tar.gz" download>FRI_BF for Linux</a><span>x86-64 · executable and example inputs</span></li>
+      <li>
+        <a href="https://openscholar.uga.edu/record/28514?v=zip">GGL-Tox software, model, and data</a>
+        <span>UGA Open Scholar · ZIP archive</span>
+      </li>
     </ul>
-    <p class="small">The historical executable is included with updated usage notes. The package contains no C++ source; compatibility depends on the host Linux system and libraries.</p>
+    <p class="small">The archived package is hosted by UGA Open Scholar and includes the command-line tool, trained model, feature calculation code, supporting data, and sample structures.</p>
   </section>
 
-  <section id="publications" aria-labelledby="publications-title">
-    <h2 id="publications-title">Publications</h2>
+  <section id="publication" aria-labelledby="publication-title">
+    <h2 id="publication-title">Publication</h2>
     <ol class="refs">
-      <li><a class="title" href="https://doi.org/10.1063/1.4830404">Multiscale multiphysics and multidomain models—Flexibility and rigidity</a><p>Kelin Xia, Kristopher Opron, and Guo-Wei Wei.<br><em>The Journal of Chemical Physics</em> 139(19), 194109 (2013).<br>DOI: 10.1063/1.4830404</p></li>
-      <li><a class="title" href="https://doi.org/10.1063/1.4882258">Fast and anisotropic flexibility-rigidity index for protein flexibility and fluctuation analysis</a><p>Kristopher Opron, Kelin Xia, and Guo-Wei Wei.<br><em>The Journal of Chemical Physics</em> 140(23), 234105 (2014).<br>DOI: 10.1063/1.4882258</p></li>
-      <li><a class="title" href="https://doi.org/10.1063/1.4953851">Generalized flexibility-rigidity index</a><p>Duc Duy Nguyen, Kelin Xia, and Guo-Wei Wei.<br><em>The Journal of Chemical Physics</em> 144(23), 234106 (2016).<br>DOI: 10.1063/1.4953851</p></li>
+      <li>
+        <a class="title" href="https://doi.org/10.1021/acs.jcim.0c01294">GGL-Tox: Geometric Graph Learning for Toxicity Prediction</a>
+        <p>Jian Jiang, Rui Wang, and Guo-Wei Wei.<br>
+        <em>Journal of Chemical Information and Modeling</em>, 61(4), 1691–1700 (2021).<br>
+        DOI: 10.1021/acs.jcim.0c01294</p>
+      </li>
     </ol>
   </section>
 </main>
-<footer><div class="wrap">FRI · Wei Lab</div></footer>
+
+<footer><div class="wrap">GGL-Tox · Wei Lab</div></footer>
+
+<script>
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const el = document.getElementById(button.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        button.textContent = 'Copied';
+      } catch (_) {
+        button.textContent = 'Select to copy';
+      }
+      setTimeout(() => button.textContent = 'Copy', 1800);
+    });
+  });
+</script>
 </body>
 </html>
