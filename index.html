@@ -2,61 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PPD: protein pocket detection using convex hull surface evolution and an associated Reeb graph. Method, input requirements, source code, and publication.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="TDL-BP: topological deep learning for protein–ligand binding affinity prediction.">
   <meta name="color-scheme" content="light">
-  <title>PPD | Protein Pocket Detection</title>
+  <title>TDL-BP | Topological Deep Learning for Binding Prediction</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Source code</a><a href="#publications">Publication</a></nav></div></header>
+<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Downloads</a><a href="#publications">Publication</a></nav></div></header>
 <main class="wrap" id="main">
   <div class="intro">
-    <h1>PPD</h1>
-    <p class="subtitle">Protein Pocket Detection</p>
-    <p class="lead">A geometry-based method for detecting protein pockets and sub-pockets through convex hull surface evolution and an associated Reeb graph.</p>
-    <div class="intro-links"><a href="https://github.com/rdzhao/PPD">Source code</a><a href="https://doi.org/10.1093/bioinformatics/bty598">Research paper</a></div>
+    <h1>TDL-BP</h1>
+    <p class="subtitle">Topological Deep Learning for Binding Prediction</p>
+    <p class="lead">TopologyNet for estimating protein–ligand binding affinity from a bound molecular complex.</p>
+    <div class="intro-links"><a href="#downloads">Download</a><a href="https://doi.org/10.1371/journal.pcbi.1005690">Research paper</a><a href="assets/topologynet_architecture.webp">Network architecture</a><a href="assets/complex.webp">Complex illustration</a></div>
   </div>
-
   <section id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
-    <p>PPD evolves a convex hull surface inward toward the protein surface. The evolution induces a function used to construct a Reeb graph, which describes the hierarchical relationships between geometric pockets and sub-pockets.</p>
-    <p>The method estimates pocket area, volume, and depth. These geometric descriptors can support subsequent binding-site analysis.</p>
+    <p>TDL-BP combines element-specific atom-pair descriptors and persistent-homology features with convolutional neural networks to estimate protein–ligand binding affinity.</p>
+    <p>The archived workflow represents each complex with a 200 × 72 feature array, normalizes it using saved training statistics, and evaluates an ensemble of 15 networks.</p>
   </section>
-
   <section id="documentation" aria-labelledby="documentation-title">
-    <h2 id="documentation-title">Usage</h2>
-    <p>The published implementation is C++ code for Linux. Prepare a molecular surface mesh in <code>OBJ</code> format and a matching <code>XYZR</code> file, with atomic coordinates and radius on each line. Both inputs should describe the same molecular geometry and coordinate frame.</p>
-    <p>The author repository lists Boost, OpenEXR, TBB, CGAL, and OpenVDB as dependencies. Follow its <a href="https://github.com/rdzhao/PPD/blob/master/README.md">build and usage instructions</a> to compile <code>CavityDetection</code>.</p>
-    <p class="small">Command format after building the program:</p>
-    <pre><code>./CavityDetection surface.obj atoms.xyzr \
-  MIN_DEPTH MIN_AREA MIN_VOLUME</code></pre>
-    <ul>
-      <li><code>surface.obj</code>: the prepared molecular surface mesh.</li>
-      <li><code>atoms.xyzr</code>: the corresponding atomic coordinate/radius file.</li>
-      <li><code>MIN_DEPTH</code>, <code>MIN_AREA</code>, <code>MIN_VOLUME</code>: your minimum depth, cross-sectional area, and volume thresholds.</li>
-    </ul>
-    <p class="small">Replace all filenames and uppercase placeholders with your input paths and chosen numeric thresholds. All five positional arguments are required.</p>
-    <p>The program writes <code>Result.txt</code> in the working directory. It reports execution time, active voxel count, and the reported pockets' area, volume, maximum depth, and adjacent atom indices.</p>
+    <h2 id="documentation-title">Local prediction</h2>
+    <p>Provide a protein <code>.pdb</code> and a ligand <code>.mol2</code> in their common bound coordinate frame. Coordinates must be in Å.</p>
+    <p>Download the archived Linux program, trained models, and supporting files from UGA Open Scholar below. Extract the package and follow its included instructions for arranging the model files.</p>
+    <pre><code>./tdlbp predict --protein protein.pdb --ligand ligand.mol2 --out results</code></pre>
+    <p>The program averages the 15 network outputs and applies the archived <code>−1.3633</code> conversion to report kcal/mol. Results include <code>prediction.txt</code>, individual network scores, and the feature array.</p>
+    <p class="small">Linux x86-64 · glibc ≥ 2.29 · Runtime and original normalization arrays included. Prediction runs locally on CPU; molecular docking is not performed. See the <a href="IMPLEMENTATION_NOTES.md">implementation notes</a> for feature definitions and compatibility limits.</p>
   </section>
-
   <section id="downloads" aria-labelledby="downloads-title">
-    <h2 id="downloads-title">Source code</h2>
-    <p>The author's public repository provides the C++ implementation, CMake build files, dependency information, and command-line usage.</p>
+    <h2 id="downloads-title">Downloads</h2>
     <ul class="download-list">
-      <li><a href="https://github.com/rdzhao/PPD">PPD source repository</a><span>GitHub · C++ · Linux</span></li>
-      <li><a href="https://github.com/rdzhao/PPD/blob/master/README.md">Build and usage instructions</a><span>Repository README</span></li>
+      <li><a href="https://openscholar.uga.edu/record/28512?v=zip">TDL-BP software, models, and data</a><span>UGA Open Scholar · ZIP archive</span></li>
     </ul>
+    <p class="small">The archived package is hosted by UGA Open Scholar. Download it before running local predictions.</p>
   </section>
-
   <section id="publications" aria-labelledby="publications-title">
     <h2 id="publications-title">Publication</h2>
-    <p><a href="https://doi.org/10.1093/bioinformatics/bty598"><strong>Protein pocket detection via convex hull surface evolution and associated Reeb graph</strong></a></p>
-    <p class="small">Rundong Zhao, Zixuan Cang, Yiying Tong, and Guo-Wei Wei.<br><em>Bioinformatics</em> 34(17), i830–i837 (2018).<br>DOI: 10.1093/bioinformatics/bty598</p>
+    <p><a href="https://doi.org/10.1371/journal.pcbi.1005690"><strong>TopologyNet: Topology based deep convolutional and multi-task neural networks for biomolecular property predictions</strong></a></p>
+    <p class="small">Zixuan Cang and Guo-Wei Wei.<br><em>PLOS Computational Biology</em> 13(7), e1005690 (2017).<br>DOI: 10.1371/journal.pcbi.1005690</p>
   </section>
 </main>
-<footer><div class="wrap">PPD · Wei Lab</div></footer>
+<footer><div class="wrap">TDL-BP · Wei Lab</div></footer>
 </body>
 </html>
