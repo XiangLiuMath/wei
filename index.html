@@ -3,56 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TML-BP: topological machine learning for protein–ligand binding affinity prediction using element-specific persistent homology.">
+  <meta name="description" content="TML-MP: topological machine learning for mutation-induced folding stability changes in soluble proteins.">
   <meta name="color-scheme" content="light">
-  <title>TML-BP | Topological Machine Learning for Binding Affinity Prediction</title>
+  <title>TML-MP | Protein Mutation Stability Prediction</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Downloads</a><a href="#publications">Publication</a></nav></div></header>
+<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Inputs</a><a href="#downloads">Download</a><a href="#publications">Publication</a></nav></div></header>
 <main class="wrap" id="main">
   <div class="intro">
-    <h1>TML-BP</h1>
-    <p class="subtitle">Topological Machine Learning for Binding Affinity Prediction</p>
-    <p class="lead">Protein–ligand binding affinity prediction using element-specific persistent homology and machine learning.</p>
-    <div class="intro-links"><a href="#downloads">Download</a><a href="https://doi.org/10.1002/cnm.2914">Research paper</a><a href="assets/tml_bp_workflow.png">Workflow diagram</a></div>
+    <h1>TML-MP</h1>
+    <p class="subtitle">Protein Mutation Stability Prediction</p>
+    <p class="lead">Topological machine learning for folding stability changes caused by single amino-acid substitutions in soluble proteins.</p>
+    <div class="intro-links"><a href="#downloads">Download software</a><a href="https://doi.org/10.1093/bioinformatics/btx460">Research paper</a><a href="assets/tml_mp_workflow.webp">Workflow diagram</a></div>
   </div>
 
   <section id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
-    <p>TML-BP represents protein–ligand complexes with element-specific topological fingerprints. Persistent homology summarizes structural patterns across scales while distinguishing atomic element types.</p>
-    <p>The reference method converts these topological fingerprints into feature vectors and uses gradient-boosted regression trees to estimate binding affinity.</p>
+    <p>TML-MP combines element-specific persistent-homology descriptors with auxiliary molecular features to characterize changes between wild-type and mutant protein structures.</p>
+    <p>Gradient-boosted regression trees use these descriptors to estimate the mutation-induced change in folding stability, expressed as ΔΔG.</p>
   </section>
 
   <section id="documentation" aria-labelledby="documentation-title">
-    <h2 id="documentation-title">Local prediction</h2>
-    <p>Provide two structures from the same protein–ligand complex:</p>
+    <h2 id="documentation-title">Usage</h2>
+    <p>Download and extract the Linux package, then run the included example:</p>
+    <pre><code>tar -xzf TML-MP_predictor_linux_x86_64.tar.gz
+cd TML-MP
+./run_example.sh</code></pre>
+    <p>For your own prediction, provide:</p>
     <ul>
-      <li><strong>Protein:</strong> a <code>.pdb</code> structure file.</li>
-      <li><strong>Ligand:</strong> a <code>.mol2</code> file containing the ligand in its bound pose.</li>
+      <li><strong>Wild-type structure:</strong> a <code>.pdb</code> file and the chain ID containing the mutation.</li>
+      <li><strong>Mutation:</strong> the PDB residue number and one-letter wild-type and mutant amino-acid codes.</li>
+      <li><strong>Experimental pH:</strong> the pH condition for the prediction.</li>
     </ul>
-    <p>Both structures must share the same coordinate frame, with coordinates in Å. The local program generates 411 descriptors, applies five pretrained models, and reports their median in kcal/mol.</p>
-    <p>Download the archived Linux program, pretrained models, and supporting files from UGA Open Scholar below. Extract the package, follow its included instructions, and run:</p>
-    <pre><code>./tmlbp predict --protein protein.pdb --ligand ligand.mol2 --out results</code></pre>
-    <p class="small">Linux x86-64 · glibc ≥ 2.29 · Python and scientific dependencies included. Predictions run on your computer. The program does not perform molecular docking. See the <a href="IMPLEMENTATION_NOTES.md">implementation notes</a> for the feature workflow and compatibility limits.</p>
+    <p class="small">The included README gives the full command and supported input requirements. The program checks the wild-type residue and keeps each run in its own output directory.</p>
+    <p>The local pipeline prepares wild-type and mutant structures, computes topological and auxiliary descriptors, and assembles 1,226 features for each trained model.</p>
+    <h3>Prediction interpretation</h3>
+    <p>The result is the median of five model predictions, in <code>kcal/mol</code>. Under the convention used by the cited work, positive ΔΔG indicates stabilization and negative ΔΔG indicates destabilization.</p>
+    <p class="small">Results are saved in <code>DDGPrediction.txt</code> and <code>prediction.json</code>, together with the feature vector and computation logs. Check sign conventions when comparing with other tools or datasets.</p>
   </section>
 
   <section id="downloads" aria-labelledby="downloads-title">
-    <h2 id="downloads-title">Downloads</h2>
+    <h2 id="downloads-title">Download</h2>
     <ul class="download-list">
-      <li><a href="https://openscholar.uga.edu/record/28511?v=zip">TML-BP software, models, and data</a><span>UGA Open Scholar · ZIP archive</span></li>
+      <li><a href="https://openscholar.uga.edu/record/28511?v=zip">TML-MP software, models, and data</a><span>UGA Open Scholar · ZIP archive</span></li>
     </ul>
-    <p class="small">The archived package is hosted by UGA Open Scholar. Download it before running local predictions.</p>
+    <p class="small">The archived package is hosted by UGA Open Scholar. Download and extract it before running local predictions.</p>
+    <p class="small">Includes the five trained models in a portable numerical format, a Python runtime, feature-generation code, and the required scientific tools. Requires glibc 2.29 or newer and standard Linux C/C++ system libraries.</p>
+    <p class="small">The included 1PGA mutation example exercises the complete workflow. Its reference value is a computed installation check, rather than an experimental measurement.</p>
   </section>
 
   <section id="publications" aria-labelledby="publications-title">
     <h2 id="publications-title">Publication</h2>
-    <p><a href="https://doi.org/10.1002/cnm.2914"><strong>Integration of element specific persistent homology and machine learning for protein-ligand binding affinity prediction</strong></a></p>
-    <p class="small">Zixuan Cang and Guo-Wei Wei.<br><em>International Journal for Numerical Methods in Biomedical Engineering</em> 34(2), e2914 (2018).<br>DOI: 10.1002/cnm.2914</p>
+    <p><a href="https://doi.org/10.1093/bioinformatics/btx460"><strong>Analysis and prediction of protein folding energy changes upon mutation by element specific persistent homology</strong></a></p>
+    <p class="small">Zixuan Cang and Guo-Wei Wei.<br><em>Bioinformatics</em> 33(22), 3549–3557 (2017).<br>DOI: 10.1093/bioinformatics/btx460</p>
   </section>
 </main>
-<footer><div class="wrap">TML-BP · Wei Lab</div></footer>
+<footer><div class="wrap">TML-MP · Wei Lab</div></footer>
 </body>
 </html>

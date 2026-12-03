@@ -29,7 +29,6 @@ pre code{white-space:pre;overflow-wrap:normal}
 .download-list li{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:11px 0;margin:0}
 .download-list li:last-child{border-bottom:0}
 .download-list a{font-weight:600}.download-list span{color:var(--muted);font-size:14px;text-align:right}
-.download-list a[aria-disabled="true"]{color:var(--muted);text-decoration:none;cursor:default}
 .refs{padding-left:23px;margin:0}.refs li{padding-left:4px;margin:0 0 20px}.refs li:last-child{margin-bottom:0}
 .refs p{margin:4px 0 0;font-size:14px;color:var(--muted)}.refs .title{font-weight:600;color:var(--ink)}
 footer{padding:24px 0 34px;font-size:13px;color:var(--muted)}
