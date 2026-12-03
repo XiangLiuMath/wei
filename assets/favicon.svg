@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#164d41"/>
-  <!-- H shape -->
-  <rect x="7" y="7" width="4" height="18" rx="1" fill="#f7f9f8"/>
-  <rect x="21" y="7" width="4" height="18" rx="1" fill="#f7f9f8"/>
-  <rect x="11" y="14" width="10" height="4" rx="1" fill="#f7f9f8"/>
-  <circle cx="24" cy="9" r="2.5" fill="#bc9861"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#0b6954"/><text x="32" y="44" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="39" font-weight="bold">M</text><circle cx="53" cy="15" r="5" fill="#b9dfaf"/></svg>
