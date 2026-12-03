@@ -3,124 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DG-GL: differential geometry based geometric learning for protein–ligand binding energy prediction. Download the software, trained model, and supporting data from UGA Open Scholar.">
+  <meta name="description" content="FRI: structure-based protein flexibility analysis. Method, Linux executable, usage, and research papers.">
   <meta name="color-scheme" content="light">
-  <title>DG-GL | Binding Energy Prediction</title>
+  <title>FRI | Flexibility–Rigidity Index</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap header-inner">
-  <a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a>
-  <nav aria-label="Main navigation">
-    <a href="#overview">Overview</a>
-    <a href="#documentation">Usage</a>
-    <a href="#downloads">Download</a>
-    <a href="#publication">Publication</a>
-  </nav>
-</div></header>
-
+<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Download</a><a href="#publications">Publications</a></nav></div></header>
 <main class="wrap" id="main">
   <div class="intro">
-    <h1>DG-GL</h1>
-    <p class="subtitle">Differential Geometry Based Geometric Learning</p>
-    <p class="lead">A geometry-based approach for protein–ligand binding energy prediction using local Linux command-line software.</p>
-    <div class="intro-links">
-      <a href="https://openscholar.uga.edu/record/28515?v=zip">Download software and model</a>
-      <a href="#documentation">Usage</a>
-      <a href="#publication">Publication</a>
-    </div>
+    <h1>FRI</h1>
+    <p class="subtitle">Flexibility–Rigidity Index</p>
+    <p class="lead">A distance-based approach to protein flexibility analysis using three-dimensional molecular structures.</p>
+    <div class="intro-links"><a href="downloads/FRI_BF_linux_x86_64.tar.gz" download>Linux executable</a><a href="#documentation">Usage</a><a href="#publications">Research papers</a></div>
   </div>
 
   <section id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
-    <p>DG-GL uses geometric descriptors from protein–ligand complexes and a trained gradient-boosting regression model to predict binding energy. Two geometric kernel configurations generate complementary molecular features, which are combined for prediction.</p>
-    <div class="feature-grid">
-      <div>
-        <h3>Protein input</h3>
-        <p>PDB structure with 3D coordinates</p>
-      </div>
-      <div>
-        <h3>Ligand input</h3>
-        <p>SDF structure with 3D coordinates</p>
-      </div>
-      <div>
-        <h3>Output</h3>
-        <p>Predicted binding energy (kcal/mol)</p>
-      </div>
-    </div>
+    <p>FRI sums distance-dependent correlations around each selected atom to obtain a rigidity index, then uses its inverse as a flexibility index. The bundled workflow selects Cα atoms and linearly fits their flexibility indices to the B-factor values read from the same input PDB.</p>
+    <p>The fitted B-factor profile uses the supplied reference values. Its reported correlation is a within-structure fit statistic, rather than a held-out prediction score.</p>
   </section>
 
   <section id="documentation" aria-labelledby="documentation-title">
     <h2 id="documentation-title">Usage</h2>
-    <p>Run DG-GL locally on a <strong>64-bit Linux</strong> machine. Windows users may use WSL2. Python 3 and NumPy are required; the software includes the trained model and the original geometric feature calculation executable.</p>
+    <p>Download the Linux x86-64 package and run the included example from a terminal:</p>
+    <pre><code>tar -xzf FRI_BF_linux_x86_64.tar.gz
+cd FRI_linux
+cp examples/* .
+./FRI_BF -f input.txt</code></pre>
+    <p class="small">The example contains eight synthetic Cα atoms. It checks the input/output workflow, rather than biological accuracy. If executable permission is missing, run <code>chmod +x FRI_BF</code>.</p>
 
-    <h3>1. Install and check</h3>
-    <div class="code-block">
-      <pre><code id="code-setup">unzip DG-GL_software.zip
-cd DG-GL_software
-python3 -m pip install -r requirements.txt
-python3 predict.py --check</code></pre>
-      <button type="button" class="copy-btn" data-copy="code-setup" aria-label="Copy setup commands">Copy</button>
-    </div>
+    <h3>Your own structure</h3>
+    <p>Place <code>protein.pdb</code> in the working directory and replace the contents of <code>data.lst</code> with <code>protein</code>, without the <code>.pdb</code> extension. Use a PDB with Cα atoms and reference B-factor values for the fit, then run <code>./FRI_BF -f input.txt</code>.</p>
+    <p>The supplied <code>input.txt</code> is:</p>
+    <pre><code>path .
+data data.lst
+type PDB
+structure CA
+kernel
+    type l
+    alpha 3.0
+    kappa 3.0
+    cutoff 30
+end</code></pre>
+    <p class="small">These are the bundled example settings, rather than universal defaults. <code>path</code> locates the input PDB files relative to the working directory; <code>data</code> identifies the filename list.</p>
 
-    <h3>2. Predict binding energy</h3>
-    <div class="code-block">
-      <pre><code id="code-run">python3 predict.py \
-  --protein examples/protein.pdb \
-  --ligand examples/ligand.sdf \
-  --out results --id demo</code></pre>
-      <button type="button" class="copy-btn" data-copy="code-run" aria-label="Copy prediction command">Copy</button>
-    </div>
-
-    <p>The prediction is saved to <code>results/result.txt</code> and <code>results/pred.result</code>. Model input features and intermediate geometry descriptors are also saved to the output directory.</p>
-
-    <div class="note">For meaningful predictions, provide properly prepared protein and ligand structures from the same complex in the same 3D coordinate system. The included example is for checking the software installation.</div>
-
-    <p>For additional options and MOL2 input conversion, see the <code>README.md</code> included in the software download.</p>
+    <h3>Output files</h3>
+    <ul>
+      <li><code>example_CA.pdb</code>: the selected Cα structure.</li>
+      <li><code>example_CA.pdbf</code>: an annotated PDB-style text file with flexibility indices, fitted B-factors, fit coefficients, and a correlation summary.</li>
+      <li><code>flexibility.csv</code>: one flexibility index per line.</li>
+      <li><code>condensed_result.csv</code>: the correlation on the first line, followed by a <code>reference,predicted</code> header and paired B-factor values.</li>
+    </ul>
+    <p class="small">For another input name, the two PDB-style filenames change accordingly. The CSV names are fixed in the observed workflow; save results separately before another run. The additional fields in <code>.pdbf</code> extend the standard PDB format.</p>
   </section>
 
   <section id="downloads" aria-labelledby="downloads-title">
     <h2 id="downloads-title">Download</h2>
     <ul class="download-list">
-      <li>
-        <a href="https://openscholar.uga.edu/record/28515?v=zip">DG-GL software, model, and data</a>
-        <span>UGA Open Scholar · ZIP archive</span>
-      </li>
+      <li><a href="downloads/FRI_BF_linux_x86_64.tar.gz" download>FRI_BF for Linux</a><span>x86-64 · executable and example inputs</span></li>
     </ul>
-    <p class="small">The archived package is hosted by UGA Open Scholar and includes command-line code, the trained model, kernel configurations, supporting data, and a sample input pair.</p>
+    <p class="small">The historical executable is included with updated usage notes. The package contains no C++ source; compatibility depends on the host Linux system and libraries.</p>
   </section>
 
-  <section id="publication" aria-labelledby="publication-title">
-    <h2 id="publication-title">Publication</h2>
+  <section id="publications" aria-labelledby="publications-title">
+    <h2 id="publications-title">Publications</h2>
     <ol class="refs">
-      <li>
-        <a class="title" href="https://doi.org/10.1002/cnm.3179">DG-GL: Differential geometry based geometric learning of molecular datasets</a>
-        <p>Duc D. Nguyen and Guo-Wei Wei.<br>
-        <em>International Journal for Numerical Methods in Biomedical Engineering</em>, 35(3), e3179 (2019).<br>
-        DOI: 10.1002/cnm.3179</p>
-      </li>
+      <li><a class="title" href="https://doi.org/10.1063/1.4830404">Multiscale multiphysics and multidomain models—Flexibility and rigidity</a><p>Kelin Xia, Kristopher Opron, and Guo-Wei Wei.<br><em>The Journal of Chemical Physics</em> 139(19), 194109 (2013).<br>DOI: 10.1063/1.4830404</p></li>
+      <li><a class="title" href="https://doi.org/10.1063/1.4882258">Fast and anisotropic flexibility-rigidity index for protein flexibility and fluctuation analysis</a><p>Kristopher Opron, Kelin Xia, and Guo-Wei Wei.<br><em>The Journal of Chemical Physics</em> 140(23), 234105 (2014).<br>DOI: 10.1063/1.4882258</p></li>
+      <li><a class="title" href="https://doi.org/10.1063/1.4953851">Generalized flexibility-rigidity index</a><p>Duc Duy Nguyen, Kelin Xia, and Guo-Wei Wei.<br><em>The Journal of Chemical Physics</em> 144(23), 234106 (2016).<br>DOI: 10.1063/1.4953851</p></li>
     </ol>
   </section>
 </main>
-
-<footer><div class="wrap">DG-GL · Wei Lab</div></footer>
-
-<script>
-  document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
-    button.addEventListener('click', async () => {
-      const el = document.getElementById(button.dataset.copy);
-      if (!el) return;
-      try {
-        await navigator.clipboard.writeText(el.textContent);
-        button.textContent = 'Copied';
-      } catch (_) {
-        button.textContent = 'Select to copy';
-      }
-      setTimeout(() => button.textContent = 'Copy', 1800);
-    });
-  });
-</script>
+<footer><div class="wrap">FRI · Wei Lab</div></footer>
 </body>
 </html>
