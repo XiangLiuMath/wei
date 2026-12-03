@@ -2,49 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="TDL-BP: topological deep learning for protein–ligand binding affinity prediction.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TDL-MP: topological deep learning for mutation-induced changes in soluble protein stability.">
   <meta name="color-scheme" content="light">
-  <title>TDL-BP | Topological Deep Learning for Binding Prediction</title>
+  <title>TDL-MP | Topological Deep Learning for Mutation Prediction</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Downloads</a><a href="#publications">Publication</a></nav></div></header>
+<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Downloads</a><a href="#publications">Publications</a></nav></div></header>
 <main class="wrap" id="main">
   <div class="intro">
-    <h1>TDL-BP</h1>
-    <p class="subtitle">Topological Deep Learning for Binding Prediction</p>
-    <p class="lead">TopologyNet for estimating protein–ligand binding affinity from a bound molecular complex.</p>
-    <div class="intro-links"><a href="#downloads">Download</a><a href="https://doi.org/10.1371/journal.pcbi.1005690">Research paper</a><a href="assets/topologynet_architecture.webp">Network architecture</a><a href="assets/complex.webp">Complex illustration</a></div>
+    <h1>TDL-MP</h1>
+    <p class="subtitle">Topological Deep Learning for Mutation Prediction</p>
+    <p class="lead">TopologyNet for estimating mutation-induced changes in soluble protein folding stability.</p>
+    <div class="intro-links"><a href="#downloads">Download</a><a href="https://doi.org/10.1371/journal.pcbi.1005690">Research paper</a><a href="assets/method_workflow.webp">Workflow diagram</a><a href="assets/model_architecture.webp">Network architecture</a></div>
   </div>
   <section id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
-    <p>TDL-BP combines element-specific atom-pair descriptors and persistent-homology features with convolutional neural networks to estimate protein–ligand binding affinity.</p>
-    <p>The archived workflow represents each complex with a 200 × 72 feature array, normalizes it using saved training statistics, and evaluates an ensemble of 15 networks.</p>
+    <p>TDL-MP combines element-specific topological descriptors and complementary molecular features with convolutional neural networks to estimate the effect of a single-point mutation on protein stability.</p>
+    <p>The archived inference workflow normalizes a 48 × 45 topological representation and 482 auxiliary descriptors, then averages the outputs of 15 pretrained networks.</p>
   </section>
   <section id="documentation" aria-labelledby="documentation-title">
     <h2 id="documentation-title">Local prediction</h2>
-    <p>Provide a protein <code>.pdb</code> and a ligand <code>.mol2</code> in their common bound coordinate frame. Coordinates must be in Å.</p>
-    <p>Download the archived Linux program, trained models, and supporting files from UGA Open Scholar below. Extract the package and follow its included instructions for arranging the model files.</p>
-    <pre><code>./tdlbp predict --protein protein.pdb --ligand ligand.mol2 --out results</code></pre>
-    <p>The program averages the 15 network outputs and applies the archived <code>−1.3633</code> conversion to report kcal/mol. Results include <code>prediction.txt</code>, individual network scores, and the feature array.</p>
-    <p class="small">Linux x86-64 · glibc ≥ 2.29 · Runtime and original normalization arrays included. Prediction runs locally on CPU; molecular docking is not performed. See the <a href="IMPLEMENTATION_NOTES.md">implementation notes</a> for feature definitions and compatibility limits.</p>
+    <p>Provide a wild-type <code>.pdb</code> structure, chain ID, PDB residue number, wild-type and mutant amino acids, and experimental pH.</p>
+    <p>Download the archived Linux program, trained models, normalization arrays, and supporting files from UGA Open Scholar below. Extract the package and follow its included instructions for arranging the model files.</p>
+    <pre><code>./tdlmp predict --pdb protein.pdb --chain A --wild G --residue 9 --mutant A --ph 7.0 --out results</code></pre>
+    <p>Results include <code>DDGPrediction.txt</code> in kcal/mol, the individual network predictions, and the generated feature arrays.</p>
+    <p class="small">Linux x86-64 · glibc ≥ 2.29 · Python and scientific dependencies included. Predictions run locally on CPU. See the <a href="IMPLEMENTATION_NOTES.md">implementation notes</a> for the archived feature definitions and compatibility limits.</p>
   </section>
   <section id="downloads" aria-labelledby="downloads-title">
     <h2 id="downloads-title">Downloads</h2>
     <ul class="download-list">
-      <li><a href="https://openscholar.uga.edu/record/28512?v=zip">TDL-BP software, models, and data</a><span>UGA Open Scholar · ZIP archive</span></li>
+      <li><a href="https://openscholar.uga.edu/record/28512?v=zip">TDL-MP software, models, and data</a><span>UGA Open Scholar · ZIP archive</span></li>
     </ul>
     <p class="small">The archived package is hosted by UGA Open Scholar. Download it before running local predictions.</p>
   </section>
   <section id="publications" aria-labelledby="publications-title">
-    <h2 id="publications-title">Publication</h2>
-    <p><a href="https://doi.org/10.1371/journal.pcbi.1005690"><strong>TopologyNet: Topology based deep convolutional and multi-task neural networks for biomolecular property predictions</strong></a></p>
-    <p class="small">Zixuan Cang and Guo-Wei Wei.<br><em>PLOS Computational Biology</em> 13(7), e1005690 (2017).<br>DOI: 10.1371/journal.pcbi.1005690</p>
+    <h2 id="publications-title">Publications</h2>
+    <ol class="refs">
+      <li><a class="title" href="https://doi.org/10.1371/journal.pcbi.1005690">TopologyNet: Topology based deep convolutional and multi-task neural networks for biomolecular property predictions</a><p>Zixuan Cang and Guo-Wei Wei.<br><em>PLOS Computational Biology</em> 13(7), e1005690 (2017).</p></li>
+      <li><a class="title" href="https://doi.org/10.1093/bioinformatics/btx460">Analysis and prediction of protein folding energy changes upon mutation by element specific persistent homology</a><p>Zixuan Cang and Guo-Wei Wei.<br><em>Bioinformatics</em> 33(22), 3549–3557 (2017).</p></li>
+    </ol>
   </section>
 </main>
-<footer><div class="wrap">TDL-BP · Wei Lab</div></footer>
+<footer><div class="wrap">TDL-MP · Wei Lab</div></footer>
 </body>
 </html>

@@ -1,27 +1,25 @@
-# TDL-BP implementation notes
+# TDL-MP implementation notes
 
-## Input and inference contract
+## Source and inference contract
 
-The original Get_structure.py selects supported protein heavy atoms within 50 Angstrom of ligand heavy atoms. PrepareData.py forms a 200-by-72 array: 36 atom-pair distance-count channels, 18 carbon-only alpha channels, and 18 all-supported-heavy-atom alpha channels. Protein, complex and complex-minus-protein summaries retain the original column order. The unused cumulative pair-count array is not substituted for the original distance counts.
+Recovered original scripts from the provided TDL.zip archive. The archived Predict.py normalizes a topology tensor of shape (48,45) and an auxiliary vector of length 482, reads MP_model_AlphaNoCut_1.h5 through MP_model_AlphaNoCut_15.h5, and reports their arithmetic mean with a kcal/mol label. Its duplicate Models/Models/ path is corrected to one flat Models/ directory. Four original normalization arrays are also required there.
 
-Atom-pair distance bins have width 0.25 Angstrom. Alpha filtration values preserve the original GUDHI squared-radius convention, with numerical bins of 0.25 through 50.0; they are not silently square-rooted. Alpha bars shorter than 0.1 are excluded by the original producer. Exact accepted endpoints of 50.0 are assigned to the last bin to repair the original out-of-bounds index. This changes no entries in the tested 1STP example.
+## Feature fidelity and explicit changes
 
-The original Predict.py loads 15 JSON architecture/H5 weight pairs, normalizes the tensor with X_mean_all.npy and X_std_all.npy, averages the network outputs and multiplies by -1.3633 to report kcal/mol. The wrapper preserves that numeric formula and output dtype behavior. Raw network scores are recorded without claiming independently recovered training-label provenance.
+The archived protein.py is retained byte for byte. Its alpha selector compares the integer residue ID with the string H, so prepared hydrogen atoms enter the alpha point set. This historical behavior is preserved, rather than silently replaced by a heavy-atom selection. Pairwise C/N/O features retain their element selection. Alpha filtration values retain GUDHI squared radii. No unverified square-root rescaling is introduced.
 
-## Bundled normalization data
+MutationFeature.py retains the original ordering and 0.25 bins up to 12.0. Binary NPY output is opened in binary mode. Exact distance/birth values of 12.0 are assigned to the final bin to fix the original out-of-bounds index; the original code already included that endpoint in its cutoff. This boundary repair does not change the tested 1PGA feature tensor.
 
-The two original normalizers were present in the provided TDL.zip source archive. They are copied unchanged to normalization/ in the program, leaving Models/ empty for the 30 user-supplied model files. Their shapes are (200,72), all entries are finite, and standard deviations are positive. These are original training statistics, not values estimated from the installation example. If using a different model ensemble, its matching normalizers must be supplied explicitly with --normalization-dir.
+Protein preparation follows the archived force-field choices: wild type AMBER, mutant CHARMM, MIBPB grid spacing 0.5. Chain extraction uses the independently implemented canonical PDB selector previously checked in the TML-MP preparation port. VMD is not distributed. The TDL feature generator is distinct from the TML-MP 1226-vector pipeline.
 
-## Runtime and compatibility
+## Legacy neural runtime
 
-Uses the Keras 1.1.2/Theano 0.8.2 runtime tested for this package, with Python 3.9.25, NumPy 1.21.6, SciPy 1.7.3, GUDHI 3.4.1.post1 and h5py 3.8.0. The BP launch script does not establish exact original neural-library versions; compatibility of the unprovided JSON/H5 files is assumed to follow this legacy interface, not claimed as tested.
+The original launcher names Keras 1.1.2 and Theano but does not record the Theano version. This bundle uses Keras 1.1.2 and tested Theano 0.8.2 with Python 3.9.25, NumPy 1.21.6, SciPy 1.7.3, GUDHI 3.4.1.post1 and h5py 3.8.0. CPU FAST_COMPILE mode disables C compilation. Legacy HDF5 byte/string attributes are handled without changing model parameters. Inference loads architecture and weights without restoring training optimizer state.
 
-CPU execution does not require a compiler or GPU. The old Theano Python implementation cannot directly execute half padding. An explicit symmetric-zero-padding plus valid-convolution fallback preserves Theano same-padding semantics, followed by the original cropping. Odd and even kernels were checked against independent NumPy computations. Weights are not modified or retrained. Unknown custom layers and executable Lambda configurations are rejected.
-
-MOL2 atoms are read by fields instead of fragile fixed columns. Supported atom selection and coordinates were checked against the original fixed-column parser on the example. Multiple protein models, unresolved alternate conformers, duplicate atoms, unsupported ligand elements and invalid numeric input produce explicit errors. No docking or pose alignment is performed.
+Only built-in supported layer classes are loaded. Serialized Lambda and unknown custom classes are rejected. Actual H5 files were not supplied, so their compatibility is assumed to follow the original interface, not claimed as measured. Independent agreement with the training-time feature data and paper benchmarks has not been established.
 
 ## Validation limits
 
-The real 1STP structure gives a finite (200,72) tensor exactly equal to a Python-3 I/O port of the archived feature scripts. Separate synthetic JSON/H5 pairs checked normalization, CNN execution, 15-output mean and -1.3633 conversion against NumPy. No scientific pretrained JSON/H5 files were provided, loaded or verified. Synthetic models are not distributed. These software checks do not reproduce paper benchmark performance or independently validate training-time feature/model agreement.
+The 1PGA A:G9A pH7 feature workflow produced finite (48,45) and (482,) inputs. Its auxiliary vector agrees exactly with the previously validated shared molecular preparation. Synthetic full H5 networks tested convolution, ReLU, pooling, flatten, inference dropout, dense branches, concatenation, normalization and 15-output mean against independent NumPy calculations. These are software checks, not experimental stability predictions or tests of the missing trained ensemble. Test weights and normalization files are excluded from both release Models/ directories.
 
 Publication: https://doi.org/10.1371/journal.pcbi.1005690
