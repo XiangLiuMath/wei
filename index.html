@@ -1,124 +1,183 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="GGL-Tox: geometric graph learning for toxicity prediction. Download the software, trained model, and supporting data from UGA Open Scholar.">
-  <meta name="color-scheme" content="light">
-  <title>GGL-Tox | Geometric Graph Learning</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERMES – Persistent Spectral Graph Software</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body id="top">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap header-inner">
-  <a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a>
-  <nav aria-label="Main navigation">
-    <a href="#overview">Overview</a>
-    <a href="#documentation">Usage</a>
-    <a href="#downloads">Download</a>
-    <a href="#publication">Publication</a>
-  </nav>
-</div></header>
+
+<header id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">WeiLab@UGA</a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#documentation">Usage</a>
+      <a href="#downloads">Download</a>
+      <a href="#publication">Publication</a>
+    </nav>
+  </div>
+</header>
 
 <main class="wrap" id="main">
+
   <div class="intro">
-    <h1>GGL-Tox</h1>
-    <p class="subtitle">Geometric Graph Learning for Toxicity Prediction</p>
-    <p class="lead">A molecular classification approach based on geometric graph descriptors for local toxicity prediction.</p>
+    <h1>HERMES</h1>
+    <p class="subtitle">Persistent Spectral Graph Software</p>
+    <p class="lead">HERMES provides simultaneous topological data analysis (persistent Betti numbers) and geometric data analysis (persistent eigenvalues) through persistent spectral graph theory, with implementations for both alpha complex and Vietoris–Rips complex.</p>
     <div class="intro-links">
-      <a href="https://openscholar.uga.edu/record/28514?v=zip">Download software and model</a>
-      <a href="#documentation">Usage</a>
+      <a href="#downloads">Download</a>
+      <a href="https://github.com/wangru25/HERMES" target="_blank" rel="noopener">GitHub</a>
       <a href="#publication">Publication</a>
+      <a href="#documentation">Usage Guide</a>
     </div>
   </div>
 
-  <section id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">Overview</h2>
-    <p>GGL-Tox combines multiscale weighted colored graph features with gradient-boosting decision trees. Element-specific interactions encode molecular geometry, and statistical descriptors summarize the interaction weights for classification.</p>
-    <p>The local software computes 1,470 descriptors and applies the supplied trained binary classifier.</p>
+  <section id="overview">
+    <h2>Overview</h2>
     <div class="feature-grid">
       <div>
-        <h3>Molecule input</h3>
-        <p>One prepared MOL2 or PDB structure</p>
+        <h3>Persistent Spectral Theory</h3>
+        <p>Unifies topological (Betti numbers) and geometric (eigenvalue) analysis in a single persistent framework.</p>
       </div>
       <div>
-        <h3>Requirements</h3>
-        <p>Python 3 and NumPy</p>
+        <h3>Dual Complex Support</h3>
+        <p>Supports both alpha complex and Vietoris–Rips complex filtrations, compatible with Ripser, Gudhi, and Diode conventions.</p>
       </div>
       <div>
-        <h3>Output</h3>
-        <p>Predicted model class: 0 or 1</p>
+        <h3>Multi-Order Laplacians</h3>
+        <p>Computes spectra of 0th-, 1st-, and 2nd-order persistent Laplacians across the full filtration range.</p>
       </div>
     </div>
   </section>
 
-  <section id="documentation" aria-labelledby="documentation-title">
-    <h2 id="documentation-title">Usage</h2>
-    <p>The download includes the trained model, molecular feature calculation code, and a sample molecule in both input formats. Python 3.12 with the included requirements file reproduces the tested software environment.</p>
+  <section id="documentation">
+    <h2>Requirements</h2>
+    <ul>
+      <li>cmake 3.1 or higher</li>
+      <li>gcc 7.5.0</li>
+      <li>GNU Make 4.1</li>
+      <li>MATLAB</li>
+      <li><a href="https://www.cgal.org/" target="_blank" rel="noopener">CGAL</a> 4.14</li>
+    </ul>
 
-    <h3>1. Install and check</h3>
+    <h2>Installation</h2>
+    <p>Clone from the development repository:</p>
     <div class="code-block">
-      <pre><code id="code-setup">unzip GGL-Tox_software.zip
-cd GGL-Tox_software
-python3 -m pip install -r requirements.txt
-python3 predict.py --check</code></pre>
-      <button type="button" class="copy-btn" data-copy="code-setup" aria-label="Copy setup commands">Copy</button>
+      <pre><code id="cmd-clone">git clone https://github.com/wangru25/HERMES.git</code></pre>
+      <button class="copy-btn" data-copy="cmd-clone">Copy</button>
+    </div>
+    <p>Or <a href="downloads/HERMES-main.zip" download>download the zip package</a> directly.</p>
+
+    <h2>Build</h2>
+    <div class="code-block">
+      <pre><code id="cmd-build">mkdir build
+cd build
+cmake ..
+make</code></pre>
+      <button class="copy-btn" data-copy="cmd-build">Copy</button>
     </div>
 
-    <h3>2. Classify a molecule</h3>
+    <h2>Running HERMES</h2>
+    <p>The general command syntax is:</p>
     <div class="code-block">
-      <pre><code id="code-run">python3 predict.py --input examples/molecule.mol2 --out results</code></pre>
-      <button type="button" class="copy-btn" data-copy="code-run" aria-label="Copy prediction command">Copy</button>
+      <pre><code id="cmd-run">./Snapshot InputData Filtration Num P Complex</code></pre>
+      <button class="copy-btn" data-copy="cmd-run">Copy</button>
     </div>
 
-    <p>For a PDB input, replace the input path with your <code>.pdb</code> file. The predicted class is saved to <code>results/pred_result.txt</code> and <code>results/result.txt</code>. The output folder also includes the model probability, geometric graph features, and run information. Use a new output directory for each calculation.</p>
+    <div class="table-scroll">
+      <table class="param-table">
+        <thead>
+          <tr><th>Argument</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>InputData</code></td><td>Point cloud data file</td></tr>
+          <tr><td><code>Filtration</code></td><td>Filtration parameters file. For alpha complex: input is radius²; for Vietoris–Rips: input is 2×radius (matches Ripser/Gudhi/Diode)</td></tr>
+          <tr><td><code>Num</code></td><td>Number of eigenvalues to calculate</td></tr>
+          <tr><td><code>P</code></td><td>Persistent value — the increment of radius per step</td></tr>
+          <tr><td><code>Complex</code></td><td>Complex type: <code>r</code> for Vietoris–Rips, omit for alpha complex</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <div class="note">Provide a single prepared molecule with three-dimensional coordinates and the intended explicit hydrogens. The included example is for checking the software installation.</div>
+    <h3>Vietoris–Rips complex example</h3>
+    <div class="code-block">
+      <pre><code id="cmd-rips">cd examples
+./../build/Snapshot Test_C60.xyz filtration.txt 100 0.5 r</code></pre>
+      <button class="copy-btn" data-copy="cmd-rips">Copy</button>
+    </div>
 
-    <p>See the included <code>README.md</code> for input preparation, the original class-label convention, and the scope of the supplied model.</p>
+    <h3>Alpha complex example</h3>
+    <div class="code-block">
+      <pre><code id="cmd-alpha">cd examples
+./../build/Snapshot Test_C60.xyz filtration.txt 100 0.5</code></pre>
+      <button class="copy-btn" data-copy="cmd-alpha">Copy</button>
+    </div>
+
+    <h2>Output Files</h2>
+    <p>Results are written to the <code>examples/</code> directory:</p>
+    <ul>
+      <li><code>snapshots_vertex.txt</code> — Spectra of the 0th-order persistent Laplacian. Each line contains harmonic or non-harmonic eigenvalues at a specific filtration value.</li>
+      <li><code>snapshots_edge.txt</code> — Spectra of the 1st-order persistent Laplacian. Each line contains harmonic or non-harmonic eigenvalues at a specific filtration value.</li>
+      <li><code>snapshots_facet.txt</code> — Spectra of the 2nd-order persistent Laplacian. Each line contains harmonic or non-harmonic eigenvalues at a specific filtration value.</li>
+    </ul>
   </section>
 
-  <section id="downloads" aria-labelledby="downloads-title">
-    <h2 id="downloads-title">Download</h2>
+  <section id="downloads">
+    <h2>Download</h2>
     <ul class="download-list">
       <li>
-        <a href="https://openscholar.uga.edu/record/28514?v=zip">GGL-Tox software, model, and data</a>
-        <span>UGA Open Scholar · ZIP archive</span>
+        <a href="downloads/HERMES-main.zip" download>HERMES-main.zip</a>
+        <span>Source package with examples</span>
+      </li>
+      <li>
+        <a href="https://github.com/wangru25/HERMES" target="_blank" rel="noopener">GitHub repository</a>
+        <span>Development version</span>
       </li>
     </ul>
-    <p class="small">The archived package is hosted by UGA Open Scholar and includes the command-line tool, trained model, feature calculation code, supporting data, and sample structures.</p>
   </section>
 
-  <section id="publication" aria-labelledby="publication-title">
-    <h2 id="publication-title">Publication</h2>
+  <section id="publication">
+    <h2>Publication</h2>
     <ol class="refs">
       <li>
-        <a class="title" href="https://doi.org/10.1021/acs.jcim.0c01294">GGL-Tox: Geometric Graph Learning for Toxicity Prediction</a>
-        <p>Jian Jiang, Rui Wang, and Guo-Wei Wei.<br>
-        <em>Journal of Chemical Information and Modeling</em>, 61(4), 1691–1700 (2021).<br>
-        DOI: 10.1021/acs.jcim.0c01294</p>
+        <span class="title">HERMES: Persistent spectral graph software</span><br>
+        R. Wang, R. Zhao, E. Ribando-Gros, J. Chen, Y. Tong, and G.-W. Wei.
+        <em>Foundations of Data Science</em>, 2021.
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2012.11065" target="_blank" rel="noopener">View preprint (arXiv:2012.11065)</a>
+        </div>
+      </li>
+      <li>
+        <span class="title">Persistent spectral graph</span><br>
+        R. Wang, D. D. Nguyen, and G.-W. Wei.
+        <em>International Journal for Numerical Methods in Biomedical Engineering</em>, e3376, 2020.
+        <div class="pub-links">
+          <a href="https://users.math.msu.edu/users/weig/paper/p243.pdf" target="_blank" rel="noopener">View publication (PDF)</a>
+        </div>
       </li>
     </ol>
   </section>
+
 </main>
 
-<footer><div class="wrap">GGL-Tox · Wei Lab</div></footer>
+<footer>
+  <div class="wrap">HERMES &nbsp;·&nbsp; Wei Lab</div>
+</footer>
 
 <script>
-  document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
-    button.addEventListener('click', async () => {
-      const el = document.getElementById(button.dataset.copy);
-      if (!el) return;
-      try {
-        await navigator.clipboard.writeText(el.textContent);
-        button.textContent = 'Copied';
-      } catch (_) {
-        button.textContent = 'Select to copy';
-      }
-      setTimeout(() => button.textContent = 'Copy', 1800);
-    });
+document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const el = document.getElementById(button.dataset.copy);
+    if (!el) return;
+    try { await navigator.clipboard.writeText(el.textContent); button.textContent = 'Copied'; }
+    catch (_) { button.textContent = 'Select to copy'; }
+    setTimeout(() => button.textContent = 'Copy', 1800);
   });
+});
 </script>
 </body>
 </html>
