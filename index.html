@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AGL-Score: algebraic graph learning for protein–ligand binding energy prediction. Download the Linux software, trained model, and supporting data from UGA Open Scholar.">
+  <meta name="description" content="CCP: Correlated Clustering and Projection for Dimensionality Reduction. Download the local Python software and reduce numeric NumPy data matrices.">
   <meta name="color-scheme" content="light">
-  <title>AGL-Score | Binding Energy Prediction</title>
+  <title>CCP | Correlated Clustering and Projection</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -17,102 +17,116 @@
     <a href="#overview">Overview</a>
     <a href="#documentation">Usage</a>
     <a href="#downloads">Download</a>
-    <a href="#publications">Publications</a>
+    <a href="#publication">Publication</a>
   </nav>
 </div></header>
 
 <main class="wrap" id="main">
   <div class="intro">
-    <h1>AGL-Score</h1>
-    <p class="subtitle">Algebraic Graph Learning Score</p>
-    <p class="lead">A graph-based approach to protein–ligand binding energy prediction using local Linux command-line software.</p>
+    <h1>CCP</h1>
+    <p class="subtitle">Correlated Clustering and Projection</p>
+    <p class="lead">Reduce high-dimensional data by clustering correlated features and projecting each feature group into a single descriptor.</p>
     <div class="intro-links">
-      <a href="https://openscholar.uga.edu/record/28518?v=zip">Download software and model</a>
+      <a href="downloads/CCP_software.zip" download>Download software</a>
       <a href="#documentation">Usage</a>
-      <a href="#publications">Publications</a>
+      <a href="#publication">Publication</a>
     </div>
   </div>
 
   <section id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
-    <p>AGL-Score represents protein–ligand complexes using element-specific interaction graphs. Spectral statistics summarize these graphs for machine learning. The published method applies algebraic graph learning to binding scoring, ranking, docking, and screening.</p>
-    <p>The downloadable software combines 720 descriptors from two graph kernel configurations with a trained gradient-boosting model to predict binding energy.</p>
+    <p>CCP groups features according to their correlations, then uses kernel-weighted sample distances within each group to construct a reduced representation. The local tool supports Lorentz and exponential kernels with a chosen output dimension.</p>
     <div class="feature-grid">
       <div>
-        <h3>Protein input</h3>
-        <p>PDB structure with 3D coordinates</p>
-      </div>
-      <div>
-        <h3>Ligand input</h3>
-        <p>Single-molecule SDF structure (V2000)</p>
+        <h3>Input</h3>
+        <p>Numeric NPY array: samples × features</p>
       </div>
       <div>
         <h3>Output</h3>
-        <p>Predicted binding energy (kcal/mol)</p>
+        <p>Reduced array: samples × N</p>
+      </div>
+      <div>
+        <h3>Workflow</h3>
+        <p>Unsupervised · No pretrained model</p>
       </div>
     </div>
   </section>
 
   <section id="documentation" aria-labelledby="documentation-title">
     <h2 id="documentation-title">Usage</h2>
-    <p>Run AGL-Score locally on a <strong>64-bit Linux</strong> machine. Windows users may use WSL2. Python 3, NumPy, SciPy, and pandas are required; the download includes the graph calculation executable, kernel configurations, and trained model.</p>
+    <p>The download includes the reduction program, clustering implementation, and a numeric example. Python 3.12 with the included requirements file reproduces the tested software environment.</p>
 
     <h3>1. Install and check</h3>
     <div class="code-block">
-      <pre><code id="code-setup">unzip AGL-Score_software.zip
-cd AGL-Score_software
+      <pre><code id="code-setup">unzip CCP_software.zip
+cd CCP_software
 python3 -m pip install -r requirements.txt
-python3 predict.py --check</code></pre>
+python3 reduce.py --check</code></pre>
       <button type="button" class="copy-btn" data-copy="code-setup" aria-label="Copy setup commands">Copy</button>
     </div>
 
-    <h3>2. Predict binding energy</h3>
+    <h3>2. Reduce a data matrix</h3>
     <div class="code-block">
-      <pre><code id="code-run">python3 predict.py \
-  --protein examples/protein.pdb \
-  --ligand examples/ligand.sdf \
-  --out results --id demo</code></pre>
-      <button type="button" class="copy-btn" data-copy="code-run" aria-label="Copy prediction command">Copy</button>
+      <pre><code id="code-run">python3 reduce.py --input examples/data.npy --components 3 --out results</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-run" aria-label="Copy reduction command">Copy</button>
     </div>
 
-    <p>The prediction is saved to <code>results/result.txt</code> and <code>results/pred.result</code>. The output folder also contains the 720 model input features, graph matrices, and eigenvalues for further analysis. Use a new output directory for each calculation.</p>
+    <p>The included 64 × 60 example becomes a 64 × 3 representation. The reduced data are saved to <code>results/reduced.npy</code> and <code>results/reduced.csv</code>. Feature groups and the actual projection parameters are saved alongside the result.</p>
 
-    <div class="note">Provide properly prepared protein and ligand structures from the same complex in the same 3D coordinate system. The included synthetic example is for checking the software installation.</div>
+    <h3>Parameters</h3>
+    <div class="table-scroll">
+      <table class="param-table">
+        <caption class="small" style="text-align:left;caption-side:top;margin-bottom:8px">Defaults follow the original CCP paper.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">Meaning</th>
+            <th scope="col">Default</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--components</code></td><td>Output dimension N</td><td>20</td></tr>
+          <tr><td><code>--kernel</code></td><td><code>lor</code> or <code>exp</code></td><td><code>lor</code></td></tr>
+          <tr><td><code>--kappa</code></td><td>Kernel power</td><td>1</td></tr>
+          <tr><td><code>--tau</code></td><td>Kernel scale multiplier</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <p>See the included <code>README.md</code> for input preparation, output columns, and numerical conventions.</p>
+    <div class="note">Use a finite numeric matrix with samples in rows and features in columns. N must not exceed the number of nonconstant features retained by CCP. Choose a new output directory for each calculation.</div>
+
+    <p>See the included <code>README.md</code> for the variance threshold, output files, and numerical conventions.</p>
   </section>
 
   <section id="downloads" aria-labelledby="downloads-title">
     <h2 id="downloads-title">Download</h2>
     <ul class="download-list">
       <li>
-        <a href="https://openscholar.uga.edu/record/28518?v=zip">AGL-Score software, model, and data</a>
-        <span>UGA Open Scholar · ZIP archive</span>
+        <a href="downloads/CCP_software.zip" download>CCP dimensionality reduction software</a>
+        <span>Python 3 · NumPy · SciPy · scikit-learn</span>
       </li>
     </ul>
-    <p class="small">The archived package is hosted by UGA Open Scholar and includes the command-line tool, graph executable, trained model, kernel configurations, supporting data, and a sample input pair.</p>
+    <p class="small">Local reduction package including the command-line tool, clustering code, documentation, and sample data.</p>
   </section>
 
-  <section id="publications" aria-labelledby="publications-title">
-    <h2 id="publications-title">Publications</h2>
+  <section id="publication" aria-labelledby="publication-title">
+    <h2 id="publication-title">Publication</h2>
     <ol class="refs">
       <li>
-        <a class="title" href="https://doi.org/10.1021/acs.jcim.9b00334">AGL-Score: Algebraic Graph Learning Score for Protein-Ligand Binding Scoring, Ranking, Docking, and Screening</a>
-        <p>Duc D. Nguyen and Guo-Wei Wei.<br>
-        <em>Journal of Chemical Information and Modeling</em>, 59, 3291–3304 (2019).<br>
-        DOI: 10.1021/acs.jcim.9b00334</p>
-      </li>
-      <li>
-        <a class="title" href="https://arxiv.org/abs/1812.08328">Algebraic graph learning of protein-ligand binding affinity</a>
-        <p>Duc D. Nguyen and Guo-Wei Wei.<br>
-        Preprint (2018).<br>
-        arXiv: 1812.08328</p>
+        <a class="title" href="https://doi.org/10.1088/2632-2153/ae72eb">Correlated clustering and projection for dimensionality reduction</a>
+        <p>Yuta Hozumi, Rui Wang, and Guo-Wei Wei.<br>
+        <em>Machine Learning: Science and Technology</em>, 7(3), 035062 (2026).<br>
+        DOI: 10.1088/2632-2153/ae72eb</p>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1088/2632-2153/ae72eb">View publication</a>
+          <a href="https://arxiv.org/abs/2206.04189">Original preprint</a>
+        </div>
       </li>
     </ol>
   </section>
 </main>
 
-<footer><div class="wrap">AGL-Score · Wei Lab</div></footer>
+<footer><div class="wrap">CCP · Wei Lab</div></footer>
 
 <script>
   document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
