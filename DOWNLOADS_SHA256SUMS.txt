@@ -1,3 +1,0 @@
-0cbf6d4ba44ff084bc197b29d3da5c0075133c1285ee88c481594f0fe47a4790  downloads/mibpb_linux.tar.gz
-a33ce103a1d6bc23a1d9a0edaeb1e2e0ee6b5d88414710019ff504a882f86efe  downloads/mibpb_mac.tar.gz
-c467843ca87e580c30ef7ba631a4f807e9035e4783ab8ec90abfee53d8c911d2  downloads/User_Manual.pdf

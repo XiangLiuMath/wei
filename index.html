@@ -3,65 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MIBPB: matched interface and boundary Poisson–Boltzmann software for biomolecular electrostatics. Software archives, original manual, and references.">
+  <meta name="description" content="PPD: protein pocket detection using convex hull surface evolution and an associated Reeb graph. Method, input requirements, source code, and publication.">
   <meta name="color-scheme" content="light">
-  <title>MIBPB | Biomolecular Electrostatics</title>
+  <title>PPD | Protein Pocket Detection</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Downloads</a><a href="#publications">References</a></nav></div></header>
+<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Usage</a><a href="#downloads">Source code</a><a href="#publications">Publication</a></nav></div></header>
 <main class="wrap" id="main">
   <div class="intro">
-    <h1>MIBPB</h1>
-    <p class="subtitle">Matched interface and boundary Poisson–Boltzmann solver</p>
-    <p class="lead">Software for biomolecular electrostatics in an implicit-solvent model. The matched interface and boundary (MIB) method treats dielectric-interface conditions in the Poisson–Boltzmann equation.</p>
-    <div class="intro-links"><a href="#downloads">Software and manual</a><a href="downloads/User_Manual.pdf">User manual (PDF)</a></div>
+    <h1>PPD</h1>
+    <p class="subtitle">Protein Pocket Detection</p>
+    <p class="lead">A geometry-based method for detecting protein pockets and sub-pockets through convex hull surface evolution and an associated Reeb graph.</p>
+    <div class="intro-links"><a href="https://github.com/rdzhao/PPD">Source code</a><a href="https://doi.org/10.1093/bioinformatics/bty598">Research paper</a></div>
   </div>
 
   <section id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
-    <p>MIBPB uses a continuum dielectric description of the solute and solvent. It computes electrostatic potentials and the electrostatic (polar) contribution to solvation free energy. The published numerical formulation is described in the <a href="https://doi.org/10.1002/jcc.21646">software paper</a> and the references below.</p>
-    <ul>
-      <li><strong>Input:</strong> a prepared PQR file containing atomic coordinates, partial charges, and radii.</li>
-      <li><strong>Documented output:</strong> <code>PDB_ID.dx</code> for electrostatic potential and <code>PDB_ID.eng</code> for electrostatic solvation free energy.</li>
-    </ul>
+    <p>PPD evolves a convex hull surface inward toward the protein surface. The evolution induces a function used to construct a Reeb graph, which describes the hierarchical relationships between geometric pockets and sub-pockets.</p>
+    <p>The method estimates pocket area, volume, and depth. These geometric descriptors can support subsequent binding-site analysis.</p>
   </section>
 
   <section id="documentation" aria-labelledby="documentation-title">
     <h2 id="documentation-title">Usage</h2>
-    <p>Extract the appropriate software archive and place the prepared PQR file alongside the solver and <code>MS_Intersection</code>. The 2015 manual requires a four-character input ID. Its executable name, <code>mibpb5</code>, corresponds to <code>mibpb_linux</code> or <code>mibpb_mac</code> in the supplied archives.</p>
-    <p class="small">Documented Linux example, adapted only to the supplied executable name. Provide your own <code>1ajj.pqr</code> first; the software archives do not contain this example file.</p>
-    <pre><code>tar -xzf mibpb_linux.tar.gz
-chmod +x mibpb_linux MS_Intersection
-./mibpb_linux 1ajj eps0=1 eps1=80 kappa1=0.1 \
-  h=0.8 prds=1.4 ilinear=1 smibpb=0</code></pre>
-    <p class="small">The values above reproduce the manual's example. Choose dielectric constants, ionic strength, and grid settings for your own model. In this release, the manual defines <code>kappa1</code> as solvent ionic strength in mol/L and permits nonlinear mode (<code>ilinear=0</code>) when <code>kappa1</code> is nonzero.</p>
-    <p>See the <a href="downloads/User_Manual.pdf">original user manual</a> for options, defaults, and visualization instructions.</p>
+    <p>The published implementation is C++ code for Linux. Prepare a molecular surface mesh in <code>OBJ</code> format and a matching <code>XYZR</code> file, with atomic coordinates and radius on each line. Both inputs should describe the same molecular geometry and coordinate frame.</p>
+    <p>The author repository lists Boost, OpenEXR, TBB, CGAL, and OpenVDB as dependencies. Follow its <a href="https://github.com/rdzhao/PPD/blob/master/README.md">build and usage instructions</a> to compile <code>CavityDetection</code>.</p>
+    <p class="small">Command format after building the program:</p>
+    <pre><code>./CavityDetection surface.obj atoms.xyzr \
+  MIN_DEPTH MIN_AREA MIN_VOLUME</code></pre>
+    <ul>
+      <li><code>surface.obj</code>: the prepared molecular surface mesh.</li>
+      <li><code>atoms.xyzr</code>: the corresponding atomic coordinate/radius file.</li>
+      <li><code>MIN_DEPTH</code>, <code>MIN_AREA</code>, <code>MIN_VOLUME</code>: your minimum depth, cross-sectional area, and volume thresholds.</li>
+    </ul>
+    <p class="small">Replace all filenames and uppercase placeholders with your input paths and chosen numeric thresholds. All five positional arguments are required.</p>
+    <p>The program writes <code>Result.txt</code> in the working directory. It reports execution time, active voxel count, and the reported pockets' area, volume, maximum depth, and adjacent atom indices.</p>
   </section>
 
   <section id="downloads" aria-labelledby="downloads-title">
-    <h2 id="downloads-title">Downloads</h2>
+    <h2 id="downloads-title">Source code</h2>
+    <p>The author's public repository provides the C++ implementation, CMake build files, dependency information, and command-line usage.</p>
     <ul class="download-list">
-      <li><a href="downloads/mibpb_linux.tar.gz" download>Linux software archive</a><span>x86-64 · TAR.GZ</span></li>
-      <li><a href="downloads/mibpb_mac.tar.gz" download>macOS software archive</a><span>Intel x86-64 · TAR.GZ</span></li>
-      <li><a href="downloads/User_Manual.pdf">User manual</a><span>2015 release documentation · PDF</span></li>
+      <li><a href="https://github.com/rdzhao/PPD">PPD source repository</a><span>GitHub · C++ · Linux</span></li>
+      <li><a href="https://github.com/rdzhao/PPD/blob/master/README.md">Build and usage instructions</a><span>Repository README</span></li>
     </ul>
-    <p class="small">These are the supplied historical binaries. The Linux solver requires <code>libgfortran.so.3</code>; the macOS archive targets Intel x86-64. A compatible runtime is required.</p>
-
   </section>
 
   <section id="publications" aria-labelledby="publications-title">
-    <h2 id="publications-title">References</h2>
-    <ol class="refs">
-      <li><a class="title" href="https://doi.org/10.1002/jcc.21646">MIBPB: A software package for electrostatic analysis</a><p>Duan Chen, Zhan Chen, Changjun Chen, Weihua Geng, and Guo-Wei Wei.<br><em>Journal of Computational Chemistry</em> 32(4), 756–770 (2011).</p></li>
-      <li><a class="title" href="https://doi.org/10.1002/jcc.20769">Highly accurate biomolecular electrostatics in continuum dielectric environments</a><p>Y. C. Zhou, Michael Feig, and G. W. Wei.<br><em>Journal of Computational Chemistry</em> 29(1), 87–97 (2008).</p></li>
-      <li><a class="title" href="https://doi.org/10.1063/1.2768064">Treatment of charge singularities in implicit solvent models</a><p>Weihua Geng, Sining Yu, and Guowei Wei.<br><em>The Journal of Chemical Physics</em> 127(11), 114106 (2007).</p></li>
-      <li><a class="title" href="https://doi.org/10.1063/1.2743020">Treatment of geometric singularities in implicit solvent models</a><p>Sining Yu, Weihua Geng, and G. W. Wei.<br><em>The Journal of Chemical Physics</em> 126(24), 244108 (2007).</p></li>
-    </ol>
+    <h2 id="publications-title">Publication</h2>
+    <p><a href="https://doi.org/10.1093/bioinformatics/bty598"><strong>Protein pocket detection via convex hull surface evolution and associated Reeb graph</strong></a></p>
+    <p class="small">Rundong Zhao, Zixuan Cang, Yiying Tong, and Guo-Wei Wei.<br><em>Bioinformatics</em> 34(17), i830–i837 (2018).<br>DOI: 10.1093/bioinformatics/bty598</p>
   </section>
 </main>
-<footer><div class="wrap">MIBPB · Wei Lab</div></footer>
+<footer><div class="wrap">PPD · Wei Lab</div></footer>
 </body>
 </html>
