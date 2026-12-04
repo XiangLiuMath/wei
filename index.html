@@ -3,64 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TML-MP: topological machine learning for mutation-induced folding stability changes in soluble proteins.">
+  <meta name="description" content="TopTox: element-specific topological descriptors for molecular structures, based on persistent homology.">
   <meta name="color-scheme" content="light">
-  <title>TML-MP | Protein Mutation Stability Prediction</title>
+  <title>TopTox | Topological Descriptors</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap header-inner"><a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#documentation">Inputs</a><a href="#downloads">Download</a><a href="#publications">Publication</a></nav></div></header>
+<header><div class="wrap header-inner">
+  <a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a>
+  <nav aria-label="Main navigation">
+    <a href="#overview">Overview</a>
+    <a href="#documentation">Usage</a>
+    <a href="#downloads">Download</a>
+    <a href="#publication">Publication</a>
+  </nav>
+</div></header>
+
 <main class="wrap" id="main">
   <div class="intro">
-    <h1>TML-MP</h1>
-    <p class="subtitle">Protein Mutation Stability Prediction</p>
-    <p class="lead">Topological machine learning for folding stability changes caused by single amino-acid substitutions in soluble proteins.</p>
-    <div class="intro-links"><a href="#downloads">Download software</a><a href="https://doi.org/10.1093/bioinformatics/btx460">Research paper</a><a href="assets/tml_mp_workflow.webp">Workflow diagram</a></div>
+    <h1>TopTox</h1>
+    <p class="subtitle">Topological Descriptors for Molecular Toxicity</p>
+    <p class="lead">Element-specific topological descriptors for molecular structures, based on persistent homology.</p>
+    <div class="intro-links">
+      <a href="downloads/TopTox_topology_software.zip" download>Download software</a>
+      <a href="#documentation">Usage</a>
+      <a href="#publication">Publication</a>
+    </div>
   </div>
 
   <section id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
-    <p>TML-MP combines element-specific persistent-homology descriptors with auxiliary molecular features to characterize changes between wild-type and mutant protein structures.</p>
-    <p>Gradient-boosted regression trees use these descriptors to estimate the mutation-induced change in folding stability, expressed as ΔΔG.</p>
+    <p>TopTox extracts molecular topological descriptors from three-dimensional MOL2 structures. Its command-line tool provides two feature representations for molecular machine learning and computational chemistry.</p>
+    <div class="feature-grid">
+      <div>
+        <h3>Input</h3>
+        <p>3D molecular structure in MOL2 format</p>
+      </div>
+      <div>
+        <h3>Method</h3>
+        <p>Element-specific H₀ persistent homology</p>
+      </div>
+      <div>
+        <h3>Output</h3>
+        <p>700-value descriptor vector and 55 element-group summaries</p>
+      </div>
+    </div>
   </section>
 
   <section id="documentation" aria-labelledby="documentation-title">
     <h2 id="documentation-title">Usage</h2>
-    <p>Download and extract the Linux package, then run the included example:</p>
-    <pre><code>tar -xzf TML-MP_predictor_linux_x86_64.tar.gz
-cd TML-MP
-./run_example.sh</code></pre>
-    <p>For your own prediction, provide:</p>
+    <p>Download the software, extract the ZIP archive, and run the following commands with Python 3. No additional Python packages are required.</p>
+    <div class="code-block">
+      <pre><code id="commands">cd TopTox_topology_software
+python3 run_toptox.py examples/example.mol2 --out results --zip</code></pre>
+      <button type="button" id="copy-command" class="copy-btn" aria-label="Copy commands">Copy</button>
+    </div>
+    <p class="small">Replace <code>examples/example.mol2</code> with the path to your own MOL2 file.</p>
+
+    <h3>Output files</h3>
     <ul>
-      <li><strong>Wild-type structure:</strong> a <code>.pdb</code> file and the chain ID containing the mutation.</li>
-      <li><strong>Mutation:</strong> the PDB residue number and one-letter wild-type and mutant amino-acid codes.</li>
-      <li><strong>Experimental pH:</strong> the pH condition for the prediction.</li>
+      <li><code>proposed_feat</code> — 700 numeric features (25 × 28)</li>
+      <li><code>element_specific_feat</code> — 55 element/element-pair groups (28 features each)</li>
+      <li><code>result.zip</code> — ZIP archive containing both descriptor files</li>
     </ul>
-    <p class="small">The included README gives the full command and supported input requirements. The program checks the wild-type residue and keeps each run in its own output directory.</p>
-    <p>The local pipeline prepares wild-type and mutant structures, computes topological and auxiliary descriptors, and assembles 1,226 features for each trained model.</p>
-    <h3>Prediction interpretation</h3>
-    <p>The result is the median of five model predictions, in <code>kcal/mol</code>. Under the convention used by the cited work, positive ΔΔG indicates stabilization and negative ΔΔG indicates destabilization.</p>
-    <p class="small">Results are saved in <code>DDGPrediction.txt</code> and <code>prediction.json</code>, together with the feature vector and computation logs. Check sign conventions when comparing with other tools or datasets.</p>
   </section>
 
   <section id="downloads" aria-labelledby="downloads-title">
     <h2 id="downloads-title">Download</h2>
     <ul class="download-list">
-      <li><a href="https://openscholar.uga.edu/record/28511?v=zip">TML-MP software, models, and data</a><span>UGA Open Scholar · ZIP archive</span></li>
+      <li>
+        <a href="downloads/TopTox_topology_software.zip" download>TopTox command-line software</a>
+        <span>Python 3 · MOL2 input · example included</span>
+      </li>
     </ul>
-    <p class="small">The archived package is hosted by UGA Open Scholar. Download and extract it before running local predictions.</p>
-    <p class="small">Includes the five trained models in a portable numerical format, a Python runtime, feature-generation code, and the required scientific tools. Requires glibc 2.29 or newer and standard Linux C/C++ system libraries.</p>
-    <p class="small">The included 1PGA mutation example exercises the complete workflow. Its reference value is a computed installation check, rather than an experimental measurement.</p>
+    <p class="small">Python 3 program, example MOL2 file, and usage instructions. No additional packages required.</p>
   </section>
 
-  <section id="publications" aria-labelledby="publications-title">
-    <h2 id="publications-title">Publication</h2>
-    <p><a href="https://doi.org/10.1093/bioinformatics/btx460"><strong>Analysis and prediction of protein folding energy changes upon mutation by element specific persistent homology</strong></a></p>
-    <p class="small">Zixuan Cang and Guo-Wei Wei.<br><em>Bioinformatics</em> 33(22), 3549–3557 (2017).<br>DOI: 10.1093/bioinformatics/btx460</p>
+  <section id="publication" aria-labelledby="publication-title">
+    <h2 id="publication-title">Publication</h2>
+    <ol class="refs">
+      <li>
+        <a class="title" href="https://doi.org/10.1021/acs.jcim.7b00558">Quantitative toxicity prediction using topology based multi-task deep neural networks</a>
+        <p>Kedi Wu and Guo-Wei Wei.<br>
+        <em>Journal of Chemical Information and Modeling</em>, 58, 520–531 (2018).<br>
+        DOI: 10.1021/acs.jcim.7b00558</p>
+      </li>
+    </ol>
   </section>
 </main>
-<footer><div class="wrap">TML-MP · Wei Lab</div></footer>
+
+<footer><div class="wrap">TopTox · Wei Lab</div></footer>
+
+<script>
+  document.getElementById('copy-command').addEventListener('click', async e => {
+    const button = e.currentTarget;
+    const value = document.getElementById('commands').textContent;
+    try { await navigator.clipboard.writeText(value); button.textContent = 'Copied'; }
+    catch (_) { button.textContent = 'Select to copy'; }
+    setTimeout(() => button.textContent = 'Copy', 1800);
+  });
+</script>
 </body>
 </html>
