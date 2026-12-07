@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<!--
+  2D Benchmarks for Molecular Machine Learning
+  Data library collected by Guo-Wei Wei's group.
+  Original page: Dong Chen (2021). Redesigned 2026 with a single archive download.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2D Benchmarks for Molecular Machine Learning | Wei Lab Data Library</title>
+  <meta name="description" content="2D benchmark datasets for molecular machine learning collected by Guo-Wei Wei's group at the University of Georgia. All datasets are available in a single ZIP archive.">
+  <style>
+    :root {
+      --red: #BA0C2F;        /* UGA Bulldog Red */
+      --red-bright: #E4002B; /* UGA Glory Red */
+      --teal: #004E60;       /* UGA Olympic */
+      --ink: #1d2327;
+      --muted: #5b6670;
+      --line: #dde1e5;
+      --soft: #F6F7F8;       /* UGA Light Neutral */
+      --tint: #fbeef1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    a { color: var(--red); text-decoration: none; }
+    a:hover { color: var(--red-bright); text-decoration: underline; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header.top { border-top: 6px solid var(--red); padding: 40px 0 8px; }
+    .crumb { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+    .crumb a { color: var(--muted); }
+    .crumb a:hover { color: var(--red); }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      color: var(--red);
+      letter-spacing: -0.01em;
+    }
+    .lead { margin: 0; max-width: 760px; font-size: 18px; color: var(--muted); }
+
+    /* Download panel */
+    .download {
+      margin: 32px 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 32px;
+      padding: 24px 28px;
+      background: var(--tint);
+      border-left: 6px solid var(--red);
+      border-radius: 6px;
+    }
+    .download h2 { margin: 0 0 4px; font-size: 22px; color: var(--ink); }
+    .download p { margin: 0; color: var(--muted); max-width: 640px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 600;
+      font-size: 17px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background .15s ease;
+    }
+    .btn:hover { background: var(--red-bright); color: #fff; text-decoration: none; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+
+    /* Sections */
+    section { margin-top: 44px; }
+    h2.section {
+      margin: 0 0 16px;
+      font-size: 24px;
+      color: var(--ink);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    /* Table */
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+    table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 15px; }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px 10px;
+      vertical-align: bottom;
+    }
+    tbody { border-top: 1px solid var(--line); }
+    tbody:nth-of-type(even) { background: var(--soft); }
+    td { padding: 12px 10px; vertical-align: top; text-align: center; }
+    td.desc { text-align: left; }
+    td.name { font-weight: 600; text-align: left; }
+    td.sub { text-align: left; color: var(--teal); font-weight: 600; }
+    td.list > details, td.list > ol { display: inline-block; text-align: left; }
+    tbody tr + tr td { border-top: 1px dashed var(--line); }
+    td[rowspan] { border-top: none !important; }
+    ol { margin: 0; padding-left: 1.6em; font-size: 14px; }
+    ol li { padding: 1px 0; }
+    details summary {
+      cursor: pointer;
+      color: var(--red);
+      font-weight: 600;
+      list-style-position: outside;
+    }
+    details[open] summary { margin-bottom: 6px; }
+    .refs a { white-space: nowrap; }
+
+    .notes { margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .notes p { margin: 4px 0; }
+
+    /* References */
+    .reflist p { margin: 0 0 12px; padding: 6px 10px; border-radius: 4px; }
+    .reflist p:target { background: var(--tint); }
+    .reflist .num { font-weight: 600; color: var(--red); margin-right: 4px; }
+
+    footer {
+      margin-top: 56px;
+      padding: 22px 0 40px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      header.top { padding-top: 28px; }
+      .download { padding: 20px; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="crumb"><a href="/">Guo-Wei Wei</a> &rsaquo; <a href="/resources/">Resources</a> &rsaquo; Data Libraries</p>
+    <h1>2D Benchmarks for Molecular Machine Learning</h1>
+    <p class="lead">A data library of 2D molecular datasets for chemical, biophysical, and biological information, collected by Guo-Wei Wei's group.</p>
+
+    <div class="download">
+      <div>
+        <h2>Download all datasets</h2>
+        <p>Every dataset listed on this page is included in a single ZIP archive hosted on UGA OpenScholar.</p>
+      </div>
+      <a class="btn" href="https://openscholar.uga.edu/record/28516?v=zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download ZIP
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2 class="section">Datasets</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th colspan="2" style="width:13%">Dataset</th>
+            <th style="width:33%">Description</th>
+            <th style="width:21%"># Compounds</th>
+            <th style="width:6%"># Tasks</th>
+            <th style="width:10%">Recommended Metric*</th>
+            <th style="width:9%">Task Type</th>
+            <th style="width:8%">Reference</th>
+          </tr>
+        </thead>
+
+        <!-- logP -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">logP</td>
+            <td class="desc">Partition coefficient datasets, including training set (8199 compounds), Food and Drug Administration (FDA) set, Star, and Nonstar set.</td>
+            <td>8199 (train)<br>406 (test-FDA)<br>223 (test-Star)<br>43 (test-Nonstar)</td>
+            <td>3</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref1">1</a>, <a href="#ref3">3</a></td>
+          </tr>
+        </tbody>
+
+        <!-- logS(1) -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2" rowspan="2">logS(1)</td>
+            <td class="desc">A diverse dataset of 1708 molecules.</td>
+            <td>1708</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref1">1</a></td>
+          </tr>
+          <tr>
+            <td class="desc">Small aqueous solubility datasets. SMILES are provided.</td>
+            <td>1290 (train)<br>21 (test-1)<br>120 (test-2)</td>
+            <td>2</td>
+            <td>R</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref1">1</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Quantitative toxicity -->
+        <tbody>
+          <tr>
+            <td class="name" rowspan="4">Quantitative toxicity</td>
+            <td class="sub">LD50</td>
+            <td class="desc">The oral rat LD50 dataset (LD50). SMILES are provided.</td>
+            <td>5931 (train)<br>1482 (test)</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref2">2</a>, <a href="#ref3">3</a></td>
+          </tr>
+          <tr>
+            <td class="sub">IGC50</td>
+            <td class="desc">Tetrahymena pyriformis IGC50 dataset (IGC50). SMILES are provided.</td>
+            <td>1434 (train)<br>358 (test)</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref2">2</a>, <a href="#ref3">3</a></td>
+          </tr>
+          <tr>
+            <td class="sub">LC50</td>
+            <td class="desc">96 h fathead minnow LC50 dataset. SMILES are provided.</td>
+            <td>659 (train)<br>164 (test)</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref2">2</a>, <a href="#ref3">3</a></td>
+          </tr>
+          <tr>
+            <td class="sub">LC50DM</td>
+            <td class="desc">Daphnia magna LC50 dataset (LC50DM). SMILES are provided.</td>
+            <td>283 (train)<br>70 (test)</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref2">2</a>, <a href="#ref3">3</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Qualitative toxicity / Tox21 -->
+        <tbody>
+          <tr>
+            <td class="name">Qualitative toxicity</td>
+            <td class="sub">Tox21</td>
+            <td class="desc">The Tox21 Data Challenge 2014 is designed to help scientists understand the potential of the chemicals and compounds being tested through the Toxicology in the 21st Century initiative to disrupt biological pathways in ways that may result in toxic effects. It includes 12 datasets. Official website: <a href="https://tripod.nih.gov/tox21/challenge/">tripod.nih.gov/tox21/challenge</a></td>
+            <td class="list">
+              <details>
+                <summary>12 datasets</summary>
+                <ol>
+                  <li>NR-AhR: 8162 (train), 609 (test)</li>
+                  <li>NR-AR: 9353 (train), 585 (test)</li>
+                  <li>NR-AR-LBD: 8591 (train), 581 (test)</li>
+                  <li>NR-Aromatase: 7220 (train), 527 (test)</li>
+                  <li>NR-ER: 7689 (train), 515 (test)</li>
+                  <li>NR-ER-LBD: 8743 (train), 599 (test)</li>
+                  <li>NR-ppar-gamma: 8176 (train), 604 (test)</li>
+                  <li>SR-ARE: 7163 (train), 554 (test)</li>
+                  <li>SR-ATAD5: 9085 (train), 621 (test)</li>
+                  <li>SR-HSE: 8144 (train), 609 (test)</li>
+                  <li>SR-MMP: 7314 (train), 542 (test)</li>
+                  <li>SR-p53: 8626 (train), 615 (test)</li>
+                </ol>
+              </details>
+            </td>
+            <td>12</td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref4">4</a></td>
+          </tr>
+        </tbody>
+
+        <!-- FreeSolv -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">FreeSolv</td>
+            <td class="desc">Solvation free energy (FreeSolv). SMILES are provided.</td>
+            <td>642</td>
+            <td>1</td>
+            <td>RMSE</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref3">3</a>, <a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Lipophilicity -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">Lipophilicity</td>
+            <td class="desc">SMILES strings are provided.</td>
+            <td>4200</td>
+            <td>1</td>
+            <td>RMSE</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref3">3</a>, <a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- DPP4 -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">DPP4</td>
+            <td class="desc">DPP-4 inhibitors (DPP4) were extracted from ChEMBL with the DPP-4 target. The data were processed by removing salts and normalizing molecular structures, with molecular duplication examination, leaving 3933 molecules.</td>
+            <td>3933</td>
+            <td>1</td>
+            <td>RMSE</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- LogS -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">LogS</td>
+            <td class="desc">Dataset LogS originally from <a href="https://admetmesh.scbdd.com/resources/DA">admetmesh.scbdd.com/resources/DA</a>.</td>
+            <td>4801</td>
+            <td>1</td>
+            <td>RMSE</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- ESOL -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">ESOL</td>
+            <td class="desc">ESOL (Delaney) is a standard regression dataset containing structures and water solubility data for 1128 compounds.</td>
+            <td>1128</td>
+            <td>1</td>
+            <td>RMSE</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- BBBP -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">BBBP</td>
+            <td class="desc">Blood–brain barrier penetration (BBBP). SMILES strings are provided.</td>
+            <td>2039</td>
+            <td>1</td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref3">3</a>, <a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Ames -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">Ames</td>
+            <td class="desc">Ames mutagenicity. The dataset includes 6512 compounds and corresponding binary labels from Ames mutagenicity results.</td>
+            <td>6512</td>
+            <td>1</td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- bace -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">bace</td>
+            <td class="desc">A collection of 1522 compounds with their 2D structures and properties are provided.</td>
+            <td>1513</td>
+            <td>1</td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- beet -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">beet</td>
+            <td class="desc">The toxicity in honey bees (beet) dataset was extracted from a study on the prediction of acute contact toxicity of pesticides in honeybees. The data set contains 254 compounds with their experimental values.</td>
+            <td>254</td>
+            <td>2</td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- ClinTox -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">ClinTox</td>
+            <td class="desc">The ClinTox dataset compares drugs approved by the FDA and drugs that have failed clinical trials for toxicity reasons. The dataset includes two classification tasks for 1491 drug compounds with known chemical structures.</td>
+            <td>1491</td>
+            <td>2</td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- DUD -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">DUD</td>
+            <td class="desc">A Directory of Useful Decoys (DUD). A total of 21 targets.</td>
+            <td class="list">
+              <details>
+                <summary>21 targets</summary>
+                <ol>
+                  <li>ace: 46 (actives), 1796 (decoys)</li>
+                  <li>ache: 99 (actives), 3859 (decoys)</li>
+                  <li>ar: 68 (actives), 2848 (decoys)</li>
+                  <li>cdk2: 47 (actives), 2070 (decoys)</li>
+                  <li>cox2: 212 (actives), 12606 (decoys)</li>
+                  <li>dhfr: 190 (actives), 8350 (decoys)</li>
+                  <li>egfr: 365 (actives), 15560 (decoys)</li>
+                  <li>agonist: 63 (actives), 2568 (decoys)</li>
+                  <li>fgfr1: 71 (actives), 3462 (decoys)</li>
+                  <li>fxa: 64 (actives), 2092 (decoys)</li>
+                  <li>gpb: 49 (actives), 2132 (decoys)</li>
+                  <li>gr: 32 (actives), 2585 (decoys)</li>
+                  <li>hivrt: 34 (actives), 1494 (decoys)</li>
+                  <li>inha: 57 (actives), 2707 (decoys)</li>
+                  <li>na: 49 (actives), 1713 (decoys)</li>
+                  <li>p38: 137 (actives), 6779 (decoys)</li>
+                  <li>parp: 31 (actives), 1350 (decoys)</li>
+                  <li>pdgfrb: 124 (actives), 5603 (decoys)</li>
+                  <li>sahh: 33 (actives), 1344 (decoys)</li>
+                  <li>src: 98 (actives), 5679 (decoys)</li>
+                  <li>vegfr2: 48 (actives), 2712 (decoys)</li>
+                </ol>
+              </details>
+            </td>
+            <td>21</td>
+            <td>ROC-AUC</td>
+            <td>Rank</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- MUV -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">MUV</td>
+            <td class="desc">Maximum Unbiased Validation (MUV) data sets for virtual screening. A total of 17 targets.</td>
+            <td class="list">
+              <details>
+                <summary>17 targets</summary>
+                <ol>
+                  <li>466: 30 (actives), 15000 (decoys)</li>
+                  <li>548: 30 (actives), 15000 (decoys)</li>
+                  <li>600: 30 (actives), 15000 (decoys)</li>
+                  <li>644: 30 (actives), 15000 (decoys)</li>
+                  <li>652: 30 (actives), 15000 (decoys)</li>
+                  <li>689: 30 (actives), 15000 (decoys)</li>
+                  <li>692: 30 (actives), 15000 (decoys)</li>
+                  <li>712: 30 (actives), 15000 (decoys)</li>
+                  <li>713: 30 (actives), 15000 (decoys)</li>
+                  <li>733: 30 (actives), 15000 (decoys)</li>
+                  <li>737: 30 (actives), 15000 (decoys)</li>
+                  <li>810: 30 (actives), 15000 (decoys)</li>
+                  <li>832: 30 (actives), 15000 (decoys)</li>
+                  <li>846: 30 (actives), 15000 (decoys)</li>
+                  <li>852: 30 (actives), 15000 (decoys)</li>
+                  <li>858: 30 (actives), 15000 (decoys)</li>
+                  <li>859: 30 (actives), 15000 (decoys)</li>
+                </ol>
+              </details>
+            </td>
+            <td>17</td>
+            <td>ROC-AUC</td>
+            <td>Rank</td>
+            <td class="refs"><a href="#ref5">5</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Cocaine addiction datasets -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">Cocaine addiction datasets</td>
+            <td class="desc">The 36 cocaine-addiction related datasets are collected from the ChEMBL database (<a href="https://www.ebi.ac.uk/chembl/">ebi.ac.uk/chembl</a>) and the literature (references 1 and 2 in the README file), which involve 32 cocaine-addiction protein targets. The labels are binding affinities to these targets. SMILES strings are provided.</td>
+            <td class="list">
+              <details>
+                <summary>36 datasets</summary>
+                <ol>
+                  <li>DAT-binding: 1189</li>
+                  <li>DAT-uptake: 350</li>
+                  <li>Extended-DAT: 2877</li>
+                  <li>D3R: 4685</li>
+                  <li>D2R: 3721</li>
+                  <li>Extended-D2R: 6923</li>
+                  <li>D4R: 2411</li>
+                  <li>HDAC: 1925</li>
+                  <li>Sigma1: 2388</li>
+                  <li>Activin receptor 1: 257</li>
+                  <li>VMAT2: 248</li>
+                  <li>CDK1: 1253</li>
+                  <li>CACNA1D: 137</li>
+                  <li>CAPN1: 639</li>
+                  <li>CNR1: 3922</li>
+                  <li>CNR2: 4336</li>
+                  <li>EGFR: 6693</li>
+                  <li>EPHA2: 490</li>
+                  <li>GRM2: 748</li>
+                  <li>GRM3: 114</li>
+                  <li>HGF: 529</li>
+                  <li>IGF1R: 2450</li>
+                  <li>ITGB7: 416</li>
+                  <li>LRRK2: 1871</li>
+                  <li>MET: 3347</li>
+                  <li>MMP3: 1909</li>
+                  <li>MMP7: 482</li>
+                  <li>MMP9: 2523</li>
+                  <li>PSEN1: 117</li>
+                  <li>SPR: 1026</li>
+                  <li>SRC: 3268</li>
+                  <li>SSTR5: 788</li>
+                  <li>YES1: 121</li>
+                  <li>GRK5: 262</li>
+                  <li>hERG: 2043</li>
+                  <li>Extended-hERG: 6298</li>
+                </ol>
+              </details>
+            </td>
+            <td>36</td>
+            <td>R</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref6">6</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Cocaine addiction datasets 2 -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">Cocaine addiction datasets 2</td>
+            <td class="desc">The 30 additional cocaine-addiction related datasets collected from the ChEMBL database (<a href="https://www.ebi.ac.uk/chembl/">ebi.ac.uk/chembl</a>), which involve 30 cocaine-addiction protein targets. The labels are binding affinities to these targets. SMILES strings are provided.</td>
+            <td class="list">
+              <details>
+                <summary>30 datasets</summary>
+                <ol>
+                  <li>SERT: 4327</li>
+                  <li>NET: 2981</li>
+                  <li>AKR1B1: 725</li>
+                  <li>AKT1: 2859</li>
+                  <li>APP: 1141</li>
+                  <li>CACNA1B: 352</li>
+                  <li>CSNK2A1: 737</li>
+                  <li>DHFR: 960</li>
+                  <li>DPP4: 3883</li>
+                  <li>FGFR1: 2060</li>
+                  <li>FYN: 459</li>
+                  <li>GBA: 398</li>
+                  <li>HDAC1: 4608</li>
+                  <li>HTR1A: 4342</li>
+                  <li>HTR2A: 4307</li>
+                  <li>LCK: 1855</li>
+                  <li>LYN: 468</li>
+                  <li>MAPKAPK2: 789</li>
+                  <li>MDM2: 1745</li>
+                  <li>MINK1: 364</li>
+                  <li>NTRK1: 2783</li>
+                  <li>NTRK2: 566</li>
+                  <li>NTRK3: 355</li>
+                  <li>PLG: 937</li>
+                  <li>PRKCD: 792</li>
+                  <li>SLC5A2: 1231</li>
+                  <li>STAT3: 670</li>
+                  <li>SYK: 3175</li>
+                  <li>TDO2: 291</li>
+                  <li>VCP: 323</li>
+                </ol>
+              </details>
+            </td>
+            <td>30</td>
+            <td>R</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref7">7</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Drug addiction related -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">Drug_addiction_related</td>
+            <td class="desc">Receptors related to opioid or cocaine addiction. SMILES strings are provided.</td>
+            <td class="list">
+              <details>
+                <summary>11 datasets</summary>
+                <ol>
+                  <li>mu-ext: 6541</li>
+                  <li>5HT2A-ext: 5765</li>
+                  <li>5HT2C-ext: 4044</li>
+                  <li>5HT6-ext: 5096</li>
+                  <li>D2-ext: 11297</li>
+                  <li>NMDA-ext: 815</li>
+                  <li>NOP-ext: 2063</li>
+                  <li>catB-ext: 2285</li>
+                  <li>catL-ext: 2655</li>
+                  <li>delta-ext: 6338</li>
+                  <li>kappa-ext: 6139</li>
+                </ol>
+              </details>
+            </td>
+            <td>11</td>
+            <td>R<sup>2</sup>, RMSE, MAE</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref8">8</a></td>
+          </tr>
+        </tbody>
+
+        <!-- hERG -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">hERG blocker/non-blocker datasets</td>
+            <td class="desc">Seven datasets are provided for the classification of hERG blockers/non-blockers. These datasets are from the literature, and the original datasets are included.</td>
+            <td class="list">
+              <ol>
+                <li>Braga: 6824 (train)</li>
+                <li>C. Zhang: 927 (train), 407 (test)</li>
+                <li>Li: 3721 (train), 1092 (test)</li>
+                <li>Cai: 954 (train), 493 (test)</li>
+                <li>Doddaredy: 2389 (train), 255 (test)</li>
+                <li>Ogura: 203853 (train), 87366 (test)</li>
+                <li>X. Zhang: 10859 (train), 2570 (test)</li>
+              </ol>
+            </td>
+            <td>7</td>
+            <td>ROC-AUC, MCC, ACC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref9">9</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Opioid use disorder -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">Opioid use disorder datasets</td>
+            <td class="desc">75 datasets collected from the ChEMBL database (<a href="https://www.ebi.ac.uk/chembl/">ebi.ac.uk/chembl</a>) used in the machine-learning study of opioid use disorder. The labels are binding affinities to these targets. SMILES strings are provided.</td>
+            <td class="list">
+              <details>
+                <summary>75 datasets</summary>
+                <ol>
+                  <li>MOR: 4667</li>
+                  <li>KOR: 4249</li>
+                  <li>DOR: 4033</li>
+                  <li>NOR: 1494</li>
+                  <li>ACE: 621</li>
+                  <li>ACKR3: 268</li>
+                  <li>ADRB1: 844</li>
+                  <li>ADORA1: 4266</li>
+                  <li>ADRB2: 1024</li>
+                  <li>AGTR1: 1036</li>
+                  <li>AKT1: 3140</li>
+                  <li>BDKRB2: 500</li>
+                  <li>CNR1: 4016</li>
+                  <li>CREBBP: 482</li>
+                  <li>CXCR4: 826</li>
+                  <li>HGF: 3620</li>
+                  <li>JAK2: 6202</li>
+                  <li>KLKB1: 1158</li>
+                  <li>MAPK1: 3159</li>
+                  <li>MC1R: 626</li>
+                  <li>MC3R: 780</li>
+                  <li>MC5R: 637</li>
+                  <li>MC4R: 2597</li>
+                  <li>MDM2: 2255</li>
+                  <li>NOS3: 675</li>
+                  <li>NTRK1: 3114</li>
+                  <li>PDE4A: 655</li>
+                  <li>SMO: 663</li>
+                  <li>SRC: 3344</li>
+                  <li>JAK1: 4402</li>
+                  <li>HDAC1: 5264</li>
+                  <li>HDAC2: 1768</li>
+                  <li>MAPK10: 1191</li>
+                  <li>BDKRB1: 785</li>
+                  <li>TOP2A: 308</li>
+                  <li>PI4KB: 294</li>
+                  <li>ITGB1: 1300</li>
+                  <li>CDK1: 1260</li>
+                  <li>ADAM17: 1767</li>
+                  <li>ADAMTS4: 288</li>
+                  <li>ADAMTS5: 482</li>
+                  <li>ADRBK1: 321</li>
+                  <li>AR: 2196</li>
+                  <li>ATG4B: 401</li>
+                  <li>AVPR2: 530</li>
+                  <li>CCR5: 2095</li>
+                  <li>DNMT1: 355</li>
+                  <li>EGFR: 7180</li>
+                  <li>ERBB2: 2021</li>
+                  <li>ERBB4: 280</li>
+                  <li>F11: 964</li>
+                  <li>JAK3: 3408</li>
+                  <li>KRAS: 306</li>
+                  <li>MAP3K5: 355</li>
+                  <li>MMP1: 2511</li>
+                  <li>MMP2: 3538</li>
+                  <li>MMP7: 489</li>
+                  <li>MMP8: 1242</li>
+                  <li>MMP9: 2620</li>
+                  <li>PDGFRB: 1371</li>
+                  <li>PPARG: 1863</li>
+                  <li>TYK2: 1505</li>
+                  <li>CRHR1: 1935</li>
+                  <li>CASR: 351</li>
+                  <li>FYN: 490</li>
+                  <li>ESR1: 2711</li>
+                  <li>S1PR1: 748</li>
+                  <li>PTPN2: 749</li>
+                  <li>F2R: 843</li>
+                  <li>CXCR2: 967</li>
+                  <li>CXCR1: 312</li>
+                  <li>REN: 2930</li>
+                  <li>P2RY12: 1066</li>
+                  <li>TBXA2R: 802</li>
+                  <li>hERG: 6298</li>
+                </ol>
+              </details>
+            </td>
+            <td>75</td>
+            <td>R</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref10">10</a>, <a href="#ref12">12</a>, <a href="#ref14">14</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Sodium channel -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">sodium_channel_111_datasets</td>
+            <td class="desc">111 datasets collected from the ChEMBL database (<a href="https://www.ebi.ac.uk/chembl/">ebi.ac.uk/chembl</a>) used in the machine-learning study of pain treatment. The labels are binding affinities to these targets. SMILES strings are provided.</td>
+            <td class="list">The details of the 111 targets are given in Table S3 of the Supporting Information of <a href="#ref13">Ref. 13</a>.</td>
+            <td>111</td>
+            <td>R</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref13">13</a></td>
+          </tr>
+        </tbody>
+
+        <!-- SVS -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2" rowspan="2">SVS datasets</td>
+            <td class="desc" rowspan="2">The 9 datasets for biomolecular interactions, including 4 regression and 5 classification datasets.</td>
+            <td class="list">
+              <ol>
+                <li>PL: 3767 (train), 290 (test)</li>
+                <li>PP: 1795</li>
+                <li>PN: 186</li>
+                <li>iPPI: 1694 (train), 565 (test)</li>
+              </ol>
+            </td>
+            <td rowspan="2">9</td>
+            <td>R</td>
+            <td>Regression</td>
+            <td class="refs" rowspan="2"><a href="#ref11">11</a></td>
+          </tr>
+          <tr>
+            <td class="list">
+              <ol start="5">
+                <li>S. cerevisiae: 11188</li>
+                <li>H. sapiens: 2434</li>
+                <li>D. melanogaster: 2140</li>
+                <li>H. pylori: 2916</li>
+                <li>M. musculus: 694</li>
+              </ol>
+            </td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <p>* Metrics: R – Pearson correlation coefficient; R<sup>2</sup> – squared Pearson correlation coefficient; RMSE – root mean square error; MAE – mean absolute error; ROC-AUC – area under the receiver operating characteristic curve; MCC – Matthews correlation coefficient; ACC – accuracy.</p>
+      <p>Note: Each dataset contains a README file, which gives the source or reference of the data.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section">References</h2>
+    <div class="reflist">
+      <p id="ref1"><span class="num">[1]</span> Wu, Kedi, Zhixiong Zhao, Renxiao Wang, and Guo-Wei Wei. "TopP–S: Persistent homology-based multi-task deep neural networks for simultaneous predictions of partition coefficient and aqueous solubility." Journal of Computational Chemistry 39, no. 20 (2018): 1444–1454. <a href="https://users.math.msu.edu/users/weig/paper/p223.pdf">PDF</a></p>
+      <p id="ref2"><span class="num">[2]</span> Wu, Kedi, and Guo-Wei Wei. "Quantitative toxicity prediction using topology based multitask deep neural networks." Journal of Chemical Information and Modeling 58, no. 2 (2018): 520–531. <a href="https://users.math.msu.edu/users/weig/paper/p222.pdf">PDF</a></p>
+      <p id="ref3"><span class="num">[3]</span> Chen, Dong, Kaifu Gao, Duc Duy Nguyen, Xin Chen, Yi Jiang, Guo-Wei Wei, and Feng Pan. "Algebraic graph-assisted bidirectional transformers for molecular property prediction." Nature Communications 12, no. 1 (2021): 1–9. <a href="https://www.nature.com/articles/s41467-021-23720-w.pdf">PDF</a></p>
+      <p id="ref4"><span class="num">[4]</span> Jiang, Jian, Rui Wang, and Guo-Wei Wei. "GGL-Tox: Geometric graph learning for toxicity prediction." Journal of Chemical Information and Modeling (2021). <a href="https://users.math.msu.edu/users/weig/paper/p261.pdf">PDF</a></p>
+      <p id="ref5"><span class="num">[5]</span> Chen, Dong, Guo-Wei Wei, and Feng Pan. "Extracting predictive representations from hundreds of millions of molecules."</p>
+      <p id="ref6"><span class="num">[6]</span> Kaifu Gao, Dong Chen, Alfred J. Robison, and Guo-Wei Wei. "Proteome-informed machine learning studies of cocaine addiction."</p>
+      <p id="ref7"><span class="num">[7]</span> Hongsong Feng, Kaifu Gao, Dong Chen, Alfred J. Robison, Edmund Ellsworth, and Guo-Wei Wei. "Machine learning analysis of cocaine addiction informed by DAT, SERT, and NET-based interactome networks."</p>
+      <p id="ref8"><span class="num">[8]</span> Bozheng Dou, Zailiang Zhu, Yucang Cao, Jian Jiang, Yueying Zhu, Dong Chen, Hongsong Feng, Jie Liu, Bengong Zhang, Tianshou Zhou, and Guo-Wei Wei. "TIDAL: Topology-inferred drug addiction learning." In print, 2022.</p>
+      <p id="ref9"><span class="num">[9]</span> Hongsong Feng and Guo-Wei Wei. "Virtual screening of DrugBank database for hERG blockers using topological Laplacian-assisted AI models." Computers in Biology and Medicine (2023). <a href="https://www.sciencedirect.com/science/article/pii/S0010482522011994">PDF</a></p>
+      <p id="ref10"><span class="num">[10]</span> Hongsong Feng, Rana Elladki, Jian Jiang, and Guo-Wei Wei. "Machine-learning analysis of opioid use disorder informed by MOR, DOR, KOR, NOR and ZOR-based interactome networks." Computers in Biology and Medicine (2023). <a href="https://arxiv.org/abs/2301.04815">PDF</a></p>
+      <p id="ref11"><span class="num">[11]</span> Li Shen, Hongsong Feng, Yuchi Qiu, and Guo-Wei Wei. "SVSBI: Sequence-based virtual screening of biomolecular interactions." <a href="https://arxiv.org/abs/2212.13617">PDF</a></p>
+      <p id="ref12"><span class="num">[12]</span> Hongsong Feng, Jian Jiang, and Guo-Wei Wei. "Machine-learning repurposing of DrugBank compounds for opioid use disorder." <a href="https://arxiv.org/abs/2303.00240">PDF</a></p>
+      <p id="ref13"><span class="num">[13]</span> Long Chen, Jian Jiang, Bozheng Dou, Hongsong Feng, Jie Liu, Yueying Zhu, Bengong Zhang, Tianshou Zhou, and Guo-Wei Wei. "Machine learning study of the extended drug-target interaction network informed by pain related voltage-gated sodium channels." In submission, 2023.</p>
+      <p id="ref14"><span class="num">[14]</span> Hongsong Feng, Jian Jiang, and Guo-Wei Wei. "Machine-learning repurposing of DrugBank compounds for opioid use disorder." <a href="https://arxiv.org/abs/2306.07484">PDF</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Data library collected by Guo-Wei Wei's group, University of Georgia &middot; <a href="/resources/">Back to Resources</a>
+  </div>
+</footer>
+</body>
+</html>
